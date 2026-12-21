@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campao Digital Studio</title>
-<meta name="description" content="Desarrollo de software a la medida: sitios, aplicaciones e integraciones.">
+<meta name="description" content="Sitios web para negocios locales: que te encuentren en Google, vean lo que ofreces y te contacten en un clic.">
 <meta name="theme-color" content="#DCE9F4">
 <link rel="canonical" href="https://campao.com.mx/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -15,11 +15,11 @@
 <meta property="og:url" content="https://campao.com.mx/">
 <meta property="og:site_name" content="Campao Digital Studio">
 <meta property="og:title" content="Campao Digital Studio">
-<meta property="og:description" content="Desarrollo de software a la medida: sitios, aplicaciones e integraciones.">
+<meta property="og:description" content="Sitios web para negocios locales: que te encuentren en Google, vean lo que ofreces y te contacten en un clic.">
 <meta property="og:image" content="https://campao.com.mx/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="El pollito de Campao junto al texto: Software a la medida.">
+<meta property="og:image:alt" content="El pollito de Campao junto al texto: Sitios web para negocios locales.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +42,7 @@ section,footer{padding:clamp(72px,9vw,136px) var(--px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:28px;background:var(--tinta);color:var(--papel);font-weight:600;transition:transform .2s}
 .btn:hover{transform:translateY(-3px)}
 .btn.b{background:none;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+button.btn{border:0;font:inherit;cursor:pointer}
 .marca{display:flex;align-items:center;gap:10px;font-size:29px;font-weight:600;letter-spacing:-.035em;line-height:1}
 .marca svg{width:36px;height:42px}
 
@@ -78,28 +79,31 @@ section,footer{padding:clamp(72px,9vw,136px) var(--px)}
 .serv li:hover g:first-child{transform:translate(-7px,-7px)}
 .serv li:hover g:last-child{transform:translate(7px,7px)}
 
-/* Las tres capas de un producto */
-.capas{background:var(--bruma)}
-.capas .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.pila{width:100%;overflow:visible}
-.pila>g{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.pila[data-on="0"] .p0,.pila[data-on="1"] .p0{transform:translateY(-34px)}
-.pila[data-on="1"] .p1{transform:translateY(-6px)}
-.pila[data-on="1"] .p2,.pila[data-on="2"] .p2{transform:translateY(28px)}
-.ops{margin-top:36px;display:grid;gap:8px}
-.ops button{font:inherit;color:inherit;text-align:left;border:0;background:none;padding:18px 22px;border-radius:20px;cursor:pointer;transition:background .25s,color .25s}
-.ops button span{display:block;margin-top:4px}
-.ops button b{font-size:clamp(23px,2.2vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
-.ops button:hover{background:#0001}
-.ops [aria-pressed=true],.ops [aria-pressed=true]:hover{background:var(--tinta);color:var(--papel)}
 
+/* Proyectos */
+.proyectos{background:var(--hielo)}
+.intro{color:var(--gris);max-width:34em;margin-top:18px;font-size:clamp(17px,1.5vw,20px)}
+.obras{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,72px)}
+.obras a{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 #0F1C2E14,0 10px 30px -18px #0F1C2E55;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.obras a:hover{transform:translateY(-6px);box-shadow:0 1px 0 #0F1C2E14,0 24px 44px -20px #0F1C2E66}
+.ventana{position:relative;padding-top:26px;background:var(--tinta)}
+.ventana::before{content:"";position:absolute;left:14px;top:9px;width:8px;height:8px;border-radius:50%;background:#FF5B3A;box-shadow:14px 0 #FF8A2B,28px 0 #7CC3DB}
+.ventana img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.dato{display:flex;flex-direction:column;gap:6px;padding:22px 26px 26px;flex:1}
+.dato .giro{color:var(--profundo);font-weight:600;font-size:15px}
+.dato p:not(.giro){color:var(--gris)}
+.ver{margin-top:auto;padding-top:10px;font-weight:600}
+.obras a:hover .ver{text-decoration:underline;text-underline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
 .pasos svg{width:min(100%,210px);margin-bottom:22px;overflow:visible}
 .pasos p{color:var(--gris);margin-top:8px}
 
 .fin{position:relative;overflow:clip;background:var(--profundo);color:var(--papel);padding-block:clamp(88px,11vw,170px)}
 .fin h2{font-size:clamp(46px,7.4vw,108px);max-width:9.5em}
-.fin .btn{margin-top:36px;background:var(--papel);color:var(--tinta)}
+.fin .acc{margin-top:36px}
+.fin .btn{background:var(--papel);color:var(--tinta)}
+.fin .btn.b{background:none;color:var(--papel);box-shadow:inset 0 0 0 2px var(--papel)}
 .fin>svg{color:var(--tinta)}
 .fin .w{position:relative;z-index:2}
 .fin svg{position:absolute;right:4vw;bottom:-9vw;width:min(34vw,470px)}
@@ -117,9 +121,8 @@ footer nav a{padding:10px 0}
  .fondo svg{width:150vw;right:-25vw;top:auto;bottom:-50vw;translate:none}
  .loma{height:33vw}
  .px:nth-of-type(2){right:83vw!important;bottom:27%!important}
- .serv,.capas .w{grid-template-columns:minmax(0,1fr)}
+ .serv,.obras{grid-template-columns:minmax(0,1fr)}
  .pasos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
- .ops{margin-inline:-12px}
  .fin{padding-bottom:76vw}
  .fin svg{width:64vw;right:18vw;bottom:-10vw}
 }
@@ -159,73 +162,79 @@ footer nav a{padding:10px 0}
 </div>
 <nav class="nav w" aria-label="Principal">
 <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#pollo"/></svg>campao</a>
-<div><a href="#servicios">Servicios</a><a href="#capas">Capas</a><a href="#proceso">Proceso</a><a class="btn" href="#contacto">Hablemos</a></div>
+<div><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#proceso">Proceso</a><a class="btn" href="#contacto">Hablemos</a></div>
 </nav>
 <div class="texto w">
-<h1>Desarrollo de software a la medida.</h1>
-<p>Diseñamos, construimos y mantenemos productos digitales: sitios, aplicaciones e integraciones pensadas para el negocio de cada cliente.</p>
-<div class="acc"><a class="btn" href="#contacto">Cuéntanos tu proyecto</a><a class="btn b" href="#servicios">Ver servicios</a></div>
+<h1>Sitios web para negocios locales.</h1>
+<p>Hacemos la página de tu negocio para que te encuentren en Google, vean lo que ofreces y te contacten en un clic.</p>
+<div class="acc"><a class="btn" href="#contacto">Cuéntanos de tu negocio</a><a class="btn b" href="#proyectos">Ver proyectos</a></div>
 </div>
 </header>
 
 <main>
 <section class="oscuro" id="servicios"><div class="w">
-<h2>Lo que construimos.</h2>
+<h2>Lo que hacemos por tu negocio.</h2>
 <ul class="serv">
 <li><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="4" y="10" width="84" height="62" rx="9" fill="#3E74E0"/></g><g><rect x="18" y="27" width="84" height="62" rx="9" fill="#7CC3DB"/></g><g><rect x="32" y="44" width="84" height="62" rx="9" fill="#F7FAFC"/><path d="M42 55h8M54 55h8" stroke="#3E74E0" stroke-width="6" stroke-linecap="round"/><path d="M43 72h40M43 84h26" stroke="#0F1C2E" stroke-width="6" stroke-linecap="round"/><rect x="90" y="69" width="16" height="26" rx="4" fill="#BFE0EE"/></g></svg>
-<div><h3>Desarrollo web</h3><p>Sitios y plataformas rápidas, accesibles y fáciles de mantener.</p></div></li>
-<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="10" y="4" width="50" height="86" rx="11" fill="#3E74E0"/></g><g><rect x="33" y="16" width="50" height="86" rx="11" fill="#7CC3DB"/></g><g><rect x="56" y="28" width="50" height="86" rx="11" fill="#F7FAFC"/><path d="M75 37h12" stroke="#0F1C2E" stroke-width="4" stroke-linecap="round"/><rect x="64" y="48" width="34" height="26" rx="6" fill="#3E74E0"/><path d="M67 86h28M67 98h16" stroke="#0F1C2E" stroke-width="6" stroke-linecap="round"/></g></svg>
-<div><h3>Apps móviles</h3><p>Aplicaciones para iOS y Android pensadas para el uso diario.</p></div></li>
-<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="38" cy="38" r="26" fill="none" stroke="#3E74E0" stroke-width="13"/></g><g><circle cx="60" cy="60" r="26" fill="none" stroke="#7CC3DB" stroke-width="13"/></g><g><circle cx="82" cy="82" r="26" fill="none" stroke="#F7FAFC" stroke-width="13"/></g></svg>
-<div><h3>APIs e integraciones</h3><p>Conectamos tus sistemas para que los datos fluyan sin fricción.</p></div></li>
-<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="42" cy="42" r="36" fill="#3E74E0"/></g><g><rect x="34" y="34" width="60" height="60" rx="12" fill="#7CC3DB"/></g><g><path d="M58 56L112 76L88 86L78 110Z" fill="#F7FAFC" stroke="#F7FAFC" stroke-width="7" stroke-linejoin="round"/></g></svg>
-<div><h3>Producto y UX</h3><p>Del problema a la interfaz: investigación, flujos y diseño.</p></div></li>
+<div><h3>Tu sitio web</h3><p>Se ve bien en el celular, carga rápido y muestra tus productos, servicios, horarios y ubicación.</p></div></li>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="36" cy="36" r="30" fill="#3E74E0"/></g><g><rect x="22" y="26" width="76" height="76" rx="12" fill="#7CC3DB"/><path d="M22 70L52 54L76 70L98 58" fill="none" stroke="#BFE0EE" stroke-width="7" stroke-linejoin="round"/></g><g><path d="M78 30a24 24 0 0 1 24 24c0 20-24 44-24 44S54 74 54 54a24 24 0 0 1 24-24Z" fill="#F7FAFC" stroke="#F7FAFC" stroke-width="4" stroke-linejoin="round"/><circle cx="78" cy="54" r="9" fill="#0F1C2E"/></g></svg>
+<div><h3>Que te encuentren</h3><p>Dominio propio, perfil en Google Maps y lo básico para aparecer en las búsquedas de tu zona.</p></div></li>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><path d="M10 14h58a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H32L18 76V64h-8a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" fill="#3E74E0"/></g><g><rect x="26" y="34" width="66" height="48" rx="10" fill="#7CC3DB"/></g><g><path d="M52 50h56a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8h-8v12l-14-12H52a8 8 0 0 1-8-8V58a8 8 0 0 1 8-8Z" fill="#F7FAFC"/><g fill="#0F1C2E"><circle cx="66" cy="74" r="5"/><circle cx="80" cy="74" r="5"/><circle cx="94" cy="74" r="5"/></g></g></svg>
+<div><h3>Contacto directo</h3><p>Botón de WhatsApp, llamada, mapa y formulario, para que te escriban sin dar vueltas.</p></div></li>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="40" cy="40" r="34" fill="#3E74E0"/></g><g><rect x="30" y="30" width="62" height="62" rx="12" fill="#7CC3DB"/></g><g><path d="M82 40L110 50V72C110 90 98 102 82 108C66 102 54 90 54 72V50Z" fill="#F7FAFC" stroke="#F7FAFC" stroke-width="4" stroke-linejoin="round"/><path d="M69 73L79 83L96 63" fill="none" stroke="#0F1C2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<div><h3>Nos encargamos del mantenimiento</h3><p>Cambios, hospedaje y renovación del dominio, para que no te preocupes por la parte técnica.</p></div></li>
 </ul></div></section>
 
-<section class="capas" id="capas"><div class="w">
-<svg class="pila" data-on="0" viewBox="-230 -50 460 500" role="img" aria-label="Tres placas apiladas: interfaz arriba, lógica en medio y datos abajo">
-<g class="p2"><g transform="translate(0 210)"><path d="M-200 100V126L0 226V200Z" fill="#060D17"/><path d="M200 100V126L0 226V200Z" fill="#24364E"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#0F1C2E"/><g fill="#7CC3DB"><rect x="20" y="22" width="160" height="22" rx="5"/><rect x="20" y="56" width="160" height="22" rx="5" fill="#55657A"/><rect x="20" y="90" width="160" height="22" rx="5" fill="#55657A"/><rect x="20" y="124" width="160" height="22" rx="5"/><rect x="20" y="158" width="160" height="22" rx="5" fill="#55657A"/></g></g></g></g>
-<g class="p1"><g transform="translate(0 105)"><path d="M-200 100V126L0 226V200Z" fill="#264C9C"/><path d="M200 100V126L0 226V200Z" fill="#2F5DBD"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#3E74E0"/><path d="M45 155V100H155V45M100 100V155H155" fill="none" stroke="#0F1C2E" stroke-width="9" stroke-linejoin="round"/><g fill="#F7FAFC"><rect x="27" y="137" width="36" height="36" rx="8"/><rect x="82" y="82" width="36" height="36" rx="8"/><rect x="137" y="27" width="36" height="36" rx="8"/><rect x="137" y="137" width="36" height="36" rx="8"/></g></g></g></g>
-<g class="p0"><path d="M-200 100V126L0 226V200Z" fill="#B4C5D5"/><path d="M200 100V126L0 226V200Z" fill="#D3DFEA"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#fff"/><rect width="200" height="26" fill="#0F1C2E"/><circle cx="15" cy="13" r="5" fill="#3E74E0"/><circle cx="31" cy="13" r="5" fill="#7CC3DB"/><rect x="18" y="44" width="96" height="16" rx="4" fill="#0F1C2E"/><rect x="18" y="70" width="72" height="9" rx="4" fill="#C3CFDC"/><rect x="18" y="86" width="82" height="9" rx="4" fill="#C3CFDC"/><rect x="18" y="106" width="52" height="20" rx="10" fill="#3E74E0"/><rect x="126" y="44" width="56" height="82" rx="8" fill="#BFE0EE"/><g fill="#E4EDF5"><rect x="18" y="142" width="48" height="42" rx="7"/><rect x="76" y="142" width="48" height="42" rx="7"/><rect x="134" y="142" width="48" height="42" rx="7"/></g></g></g>
-</svg>
-<div><h2>Tres capas, un solo producto.</h2>
-<div class="ops">
-<button type="button" id="op0" aria-pressed="true"><b>Interfaz</b><span>Lo que ven y tocan tus usuarios.</span></button>
-<button type="button" id="op1" aria-pressed="false"><b>Lógica</b><span>Las reglas de tu negocio y las conexiones con otros sistemas.</span></button>
-<button type="button" id="op2" aria-pressed="false"><b>Datos</b><span>La información que sostiene todo lo demás.</span></button>
-</div></div>
-</div></section>
+
+<section class="proyectos" id="proyectos"><div class="w">
+<h2>Proyectos.</h2>
+<p class="intro">Sitios de muestra que diseñamos para distintos giros. Todos funcionan: ábrelos y pruébalos.</p>
+<ul class="obras">
+<li><a href="https://juanpablobar.github.io/tallo-largo/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/tallo-largo.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Tallo Largo"></div><div class="dato"><h3>Tallo Largo</h3><p class="giro">Florería · Querétaro</p><p>Arma tu ramo flor por flor y pide entrega el mismo día.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/la-chueca/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/la-chueca.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de La Chueca"></div><div class="dato"><h3>La Chueca</h3><p class="giro">Pizzería · Guadalajara</p><p>Estira tu propia pizza: entre más chueca quede, más descuento.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/bocabierta-dental/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/bocabierta-dental.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Bocabierta"></div><div class="dato"><h3>Bocabierta</h3><p class="giro">Clínica dental · CDMX y Querétaro</p><p>Precios a la vista y un diente interactivo que te dice qué consulta agendar.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/optica-miralto/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/optica-miralto.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Miralto"></div><div class="dato"><h3>Miralto</h3><p class="giro">Óptica · Ciudad de México</p><p>Cuestionario y prueba visual para saber si necesitas lentes, y probador de monturas.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/papeleria-borron/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/papeleria-borron.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Borrón"></div><div class="dato"><h3>Borrón</h3><p class="giro">Papelería · CDMX, Guadalajara y Oaxaca</p><p>Tienda en línea con libretas grabadas con tus iniciales.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/verbena-eventos/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/verbena-eventos.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Verbena"></div><div class="dato"><h3>Verbena</h3><p class="giro">Casa de recepciones · Querétaro</p><p>Espacios, servicios incluidos y cotización para bodas y cenas de empresa.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/organdi-novias/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/organdi-novias.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Organdí"></div><div class="dato"><h3>Organdí</h3><p class="giro">Vestidos de novia · CDMX, Guadalajara y Mérida</p><p>Catálogo con favoritos y el bordado escondido de cada vestido.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/doble-llave/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/doble-llave.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Doble Llave"></div><div class="dato"><h3>Doble Llave</h3><p class="giro">Cuartos de escape · CDMX y Guadalajara</p><p>Un cuarto de práctica en 3D que se juega en el navegador antes de reservar.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/cascara/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/cascara.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Cáscara"></div><div class="dato"><h3>Cáscara</h3><p class="giro">Fundas para celular</p><p>Catálogo donde pelas cada funda y combinas dos frutas.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/pulpa-maquillaje/casa-grana/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/casa-grana.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Casa Grana"></div><div class="dato"><h3>Casa Grana</h3><p class="giro">Maquillaje</p><p>Probador con tu cámara para elegir entre doce tonos de rojo.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+</ul></div></section>
 
 <section id="proceso"><div class="w">
 <h2>Cómo trabajamos.</h2>
 <ol class="pasos">
-<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M58 92Q66 62 84 48" stroke="#FFB057" stroke-width="10" stroke-linecap="round" fill="none"/></svg><h3>Descubrimos</h3><p>Entendemos tu negocio, tus usuarios y lo que hay que resolver.</p></li>
-<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M29 108L56 92L76 116L100 90L122 116L146 92L171 108" fill="none" stroke="#F7FAFC" stroke-width="8" stroke-linejoin="round"/></svg><h3>Diseñamos</h3><p>Definimos flujos, interfaz y el contrato técnico antes de programar.</p></li>
-<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M92 34Q88 20 78 16M102 32Q104 18 100 6M112 34Q117 22 126 18" stroke="#0F1C2E" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="100" cy="94" r="60" fill="#fff" stroke="#0F1C2E" stroke-width="10"/><rect x="82" y="66" width="17" height="17" rx="3" fill="#0F1C2E"/><path d="M112 78V104L138 91Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="6" stroke-linejoin="round"/><path d="M27 118L56 106L76 130L100 106L122 130L146 106L173 118C174 122 174 125 174 128A74 74 0 0 1 26 128C26 125 26 122 27 118Z" fill="#FF5B3A"/><path d="M173 118C170 170 100 190 40 170A74 74 0 0 0 174 128C174 125 174 122 173 118Z" fill="#DB4526"/></svg><h3>Construimos</h3><p>Desarrollamos por etapas, con entregas que puedes ver y probar.</p></li>
-<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><use href="#pollo" x="8" y="-6" width="184" height="217"/></svg><h3>Lanzamos y acompañamos</h3><p>Publicamos, medimos y seguimos mejorando contigo.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M58 92Q66 62 84 48" stroke="#FFB057" stroke-width="10" stroke-linecap="round" fill="none"/></svg><h3>Descubrimos</h3><p>Platicamos de tu negocio, tus clientes y lo que quieres lograr.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M29 108L56 92L76 116L100 90L122 116L146 92L171 108" fill="none" stroke="#F7FAFC" stroke-width="8" stroke-linejoin="round"/></svg><h3>Diseñamos</h3><p>Te mostramos cómo se verá tu sitio antes de construirlo.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M92 34Q88 20 78 16M102 32Q104 18 100 6M112 34Q117 22 126 18" stroke="#0F1C2E" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="100" cy="94" r="60" fill="#fff" stroke="#0F1C2E" stroke-width="10"/><rect x="82" y="66" width="17" height="17" rx="3" fill="#0F1C2E"/><path d="M112 78V104L138 91Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="6" stroke-linejoin="round"/><path d="M27 118L56 106L76 130L100 106L122 130L146 106L173 118C174 122 174 125 174 128A74 74 0 0 1 26 128C26 125 26 122 27 118Z" fill="#FF5B3A"/><path d="M173 118C170 170 100 190 40 170A74 74 0 0 0 174 128C174 125 174 122 173 118Z" fill="#DB4526"/></svg><h3>Construimos</h3><p>Armamos tu sitio por etapas, con avances que puedes ver y probar.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><use href="#pollo" x="8" y="-6" width="184" height="217"/></svg><h3>Lanzamos y acompañamos</h3><p>Lo publicamos con tu dominio y seguimos al pendiente para los cambios.</p></li>
 </ol></div></section>
 
 <section class="fin" id="contacto">
-<div class="w"><h2>¿Tienes una idea? Hablemos.</h2><a class="btn" href="mailto:hola@campao.com.mx">Escríbenos</a></div>
+<div class="w"><h2>¿Tienes un negocio? Hablemos.</h2><div class="acc"><a class="btn" href="mailto:hola@campao.com.mx?subject=Quiero%20un%20sitio%20para%20mi%20negocio">Escríbenos</a><button class="btn b" type="button" id="copiar">Copiar hola@campao.com.mx</button></div></div>
 <svg viewBox="0 -20 200 236" aria-hidden="true"><use href="#pollo" y="-20" width="200" height="236"/></svg>
 </section>
 </main>
 
 <footer class="oscuro"><div class="w">
 <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#pollo"/></svg>campao</a>
-<nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#capas">Capas</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a></nav>
 <nav aria-label="Redes sociales"><a href="https://www.instagram.com/campao.studio/">Instagram</a><a href="https://www.facebook.com/campao.studio">Facebook</a><a href="https://www.linkedin.com/company/campao-studio">LinkedIn</a></nav>
 <span>© 2026 Campao Digital Studio · <a href="mailto:hola@campao.com.mx">hola@campao.com.mx</a></span>
 </div></footer>
 
 <script>
 {
-  // Selector de capas
-  const pila = document.querySelector('.pila'), ops = [...document.querySelectorAll('.ops button')];
-  ops.forEach((b, i) => b.addEventListener('click', () => {
-    pila.dataset.on = i;
-    ops.forEach(o => o.setAttribute('aria-pressed', o === b));
-  }));
+  // Copiar el correo, por si el equipo no tiene app de correo
+  const copiar = document.getElementById('copiar'), txt = copiar.textContent;
+  copiar.addEventListener('click', async () => {
+    const c = 'hola@campao.com.mx';
+    try { await navigator.clipboard.writeText(c); }
+    catch { const t = Object.assign(document.createElement('textarea'), { value: c }); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    copiar.textContent = '¡Correo copiado!';
+    setTimeout(() => copiar.textContent = txt, 2200);
+  });
 
   // Profundidad de la portada: cursor y scroll
   const hero = document.querySelector('.hero');
