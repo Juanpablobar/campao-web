@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campao Digital Studio</title>
 <meta name="description" content="Desarrollo de software a la medida: sitios, aplicaciones e integraciones.">
-<meta name="theme-color" content="#FF5B3A">
+<meta name="theme-color" content="#DCE9F4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--coral:#FF5B3A;--naranja:#FF8A2B;--sol:#FFB057;--tinta:#15181C;--papel:#F5F3EF;--gris:#5B6066;--px:max(5vw,20px)}
+:root{--hielo:#DCE9F4;--azul:#3E74E0;--profundo:#2456B8;--bruma:#CFE2EF;--tinta:#0F1C2E;--papel:#F7FAFC;--gris:#55657A;--px:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--papel);color:var(--tinta);font:500 17px/1.55 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
@@ -31,7 +31,7 @@ section,footer{padding:clamp(72px,9vw,136px) var(--px)}
 .marca svg{width:36px;height:42px}
 
 /* Portada: tres capas (fondo, medio, frente) */
-.hero{position:relative;overflow:clip;background:var(--coral);padding:0 var(--px);min-height:min(100svh,900px);display:flex;flex-direction:column}
+.hero{position:relative;overflow:clip;background:var(--hielo);padding:0 var(--px);min-height:min(100svh,900px);display:flex;flex-direction:column}
 .capa{position:absolute;inset:0;pointer-events:none;will-change:transform}
 .fondo{transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px + var(--s,0)*.34px),0)}
 .medio{transform:translate3d(calc(var(--mx,0)*18px),calc(var(--my,0)*12px + var(--s,0)*.17px),0)}
@@ -58,13 +58,13 @@ section,footer{padding:clamp(72px,9vw,136px) var(--px)}
 .serv{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,84px) clamp(32px,6vw,96px);margin-top:clamp(44px,6vw,84px)}
 .serv li{display:grid;grid-template-columns:clamp(96px,11vw,150px) minmax(0,1fr);gap:clamp(20px,2.4vw,36px);align-items:center}
 .serv svg{width:100%;overflow:visible}
-.serv p{color:#C9CCD0;margin-top:8px}
+.serv p{color:#C3CFDC;margin-top:8px}
 .serv g{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .serv li:hover g:first-child{transform:translate(-7px,-7px)}
 .serv li:hover g:last-child{transform:translate(7px,7px)}
 
 /* Las tres capas de un producto */
-.capas{background:var(--naranja)}
+.capas{background:var(--bruma)}
 .capas .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .pila{width:100%;overflow:visible}
 .pila>g{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -82,9 +82,10 @@ section,footer{padding:clamp(72px,9vw,136px) var(--px)}
 .pasos svg{width:min(100%,210px);margin-bottom:22px;overflow:visible}
 .pasos p{color:var(--gris);margin-top:8px}
 
-.fin{position:relative;overflow:clip;background:var(--coral);padding-block:clamp(88px,11vw,170px)}
+.fin{position:relative;overflow:clip;background:var(--profundo);color:var(--papel);padding-block:clamp(88px,11vw,170px)}
 .fin h2{font-size:clamp(46px,7.4vw,108px);max-width:9.5em}
-.fin .btn{margin-top:36px}
+.fin .btn{margin-top:36px;background:var(--papel);color:var(--tinta)}
+.fin>svg{color:var(--tinta)}
 .fin .w{position:relative;z-index:2}
 .fin svg{position:absolute;right:4vw;bottom:-9vw;width:min(34vw,470px)}
 footer{padding-block:48px}
@@ -118,28 +119,28 @@ footer nav a{padding:10px 0}
 <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="14"/>
 <path d="M110 16Q106 4 96-1M122 14Q124 0 120-10M134 17Q139 5 148 2" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
 <path d="M102 84V120L68 102Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="8" stroke-linejoin="round"/>
-<rect x="116" y="70" width="22" height="22" rx="4" fill="#15181C"/></g></symbol>
+<rect x="116" y="70" width="22" height="22" rx="4" fill="#0F1C2E"/></g></symbol>
 </svg>
 
 <header class="hero" id="inicio">
 <div class="capa fondo" aria-hidden="true">
-<svg viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="500" fill="#FF6A40"/><circle cx="500" cy="500" r="385" fill="#FF7E45"/><circle cx="500" cy="500" r="270" fill="#FFB057"/></svg>
+<svg viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="500" fill="#E7F0F8"/><circle cx="500" cy="500" r="385" fill="#F2F7FB"/><circle cx="500" cy="500" r="270" fill="#FFFFFF"/></svg>
 </div>
 <div class="capa medio" aria-hidden="true">
 <svg class="pollo" viewBox="0 -20 200 236"><g transform="translate(200 0) scale(-1 1)">
 <circle cx="100" cy="100" r="84" fill="#FF5B3A"/>
-<path d="M100 12L139 42M38 38L92 43M12 100L58 77M38 162L59 124M100 188L93 157" stroke="#F5F3EF" stroke-width="5"/>
-<g class="cara"><circle cx="116" cy="100" r="66" fill="#fff"/><path d="M116 166A66 66 0 0 0 182 100A78 78 0 0 1 70 147A66 66 0 0 0 116 166Z" fill="#E9E4DB"/></g>
-<circle cx="100" cy="100" r="86" fill="none" stroke="#15181C" stroke-width="12"/>
-<path d="M107 18Q103 6 94 1M116 16Q117 3 114-8M125 18Q129 7 138 3" fill="none" stroke="#15181C" stroke-width="7" stroke-linecap="round"/>
-<g class="rasgos"><path d="M102 87V117L72 102Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="8" stroke-linejoin="round"/><rect class="ojo" x="118" y="72" width="16" height="16" rx="3" fill="#15181C"/></g>
+<path d="M100 12L139 42M38 38L92 43M12 100L58 77M38 162L59 124M100 188L93 157" stroke="#F7FAFC" stroke-width="5"/>
+<g class="cara"><circle cx="116" cy="100" r="66" fill="#fff"/><path d="M116 166A66 66 0 0 0 182 100A78 78 0 0 1 70 147A66 66 0 0 0 116 166Z" fill="#DDE7F0"/></g>
+<circle cx="100" cy="100" r="86" fill="none" stroke="#0F1C2E" stroke-width="12"/>
+<path d="M107 18Q103 6 94 1M116 16Q117 3 114-8M125 18Q129 7 138 3" fill="none" stroke="#0F1C2E" stroke-width="7" stroke-linecap="round"/>
+<g class="rasgos"><path d="M102 87V117L72 102Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="8" stroke-linejoin="round"/><rect class="ojo" x="118" y="72" width="16" height="16" rx="3" fill="#0F1C2E"/></g>
 </g></svg>
 </div>
 <div class="capa frente" aria-hidden="true">
-<svg class="loma" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 190C220 250 420 230 620 150S1010 40 1200 110V300H0Z" fill="#15181C"/></svg>
-<i class="px" style="width:clamp(38px,5.4vw,82px);aspect-ratio:1;right:3vw;bottom:36%;background:#F5F3EF;rotate:12deg"></i>
+<svg class="loma" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 190C220 250 420 230 620 150S1010 40 1200 110V300H0Z" fill="#0F1C2E"/></svg>
+<i class="px" style="width:clamp(38px,5.4vw,82px);aspect-ratio:1;right:3vw;bottom:36%;background:#3E74E0;rotate:12deg"></i>
 <i class="px" style="width:clamp(26px,3.4vw,52px);aspect-ratio:1;right:45vw;bottom:19%;background:#FF8A2B;rotate:-14deg"></i>
-<i class="px" style="width:clamp(16px,1.9vw,28px);aspect-ratio:1;right:4vw;bottom:60%;background:#15181C;rotate:20deg"></i>
+<i class="px" style="width:clamp(16px,1.9vw,28px);aspect-ratio:1;right:4vw;bottom:60%;background:#0F1C2E;rotate:20deg"></i>
 </div>
 <nav class="nav w" aria-label="Principal">
 <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#pollo"/></svg>campao</a>
@@ -156,21 +157,21 @@ footer nav a{padding:10px 0}
 <section class="oscuro" id="servicios"><div class="w">
 <h2>Lo que construimos.</h2>
 <ul class="serv">
-<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="4" y="10" width="84" height="62" rx="9" fill="#FF5B3A"/></g><g><rect x="18" y="27" width="84" height="62" rx="9" fill="#FF8A2B"/></g><g><rect x="32" y="44" width="84" height="62" rx="9" fill="#F5F3EF"/><path d="M42 55h8M54 55h8" stroke="#FF5B3A" stroke-width="6" stroke-linecap="round"/><path d="M43 72h40M43 84h26" stroke="#15181C" stroke-width="6" stroke-linecap="round"/><rect x="90" y="69" width="16" height="26" rx="4" fill="#FFB057"/></g></svg>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="4" y="10" width="84" height="62" rx="9" fill="#3E74E0"/></g><g><rect x="18" y="27" width="84" height="62" rx="9" fill="#7CC3DB"/></g><g><rect x="32" y="44" width="84" height="62" rx="9" fill="#F7FAFC"/><path d="M42 55h8M54 55h8" stroke="#3E74E0" stroke-width="6" stroke-linecap="round"/><path d="M43 72h40M43 84h26" stroke="#0F1C2E" stroke-width="6" stroke-linecap="round"/><rect x="90" y="69" width="16" height="26" rx="4" fill="#BFE0EE"/></g></svg>
 <div><h3>Desarrollo web</h3><p>Sitios y plataformas rápidas, accesibles y fáciles de mantener.</p></div></li>
-<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="10" y="4" width="50" height="86" rx="11" fill="#FF5B3A"/></g><g><rect x="33" y="16" width="50" height="86" rx="11" fill="#FF8A2B"/></g><g><rect x="56" y="28" width="50" height="86" rx="11" fill="#F5F3EF"/><path d="M75 37h12" stroke="#15181C" stroke-width="4" stroke-linecap="round"/><rect x="64" y="48" width="34" height="26" rx="6" fill="#FF5B3A"/><path d="M67 86h28M67 98h16" stroke="#15181C" stroke-width="6" stroke-linecap="round"/></g></svg>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="10" y="4" width="50" height="86" rx="11" fill="#3E74E0"/></g><g><rect x="33" y="16" width="50" height="86" rx="11" fill="#7CC3DB"/></g><g><rect x="56" y="28" width="50" height="86" rx="11" fill="#F7FAFC"/><path d="M75 37h12" stroke="#0F1C2E" stroke-width="4" stroke-linecap="round"/><rect x="64" y="48" width="34" height="26" rx="6" fill="#3E74E0"/><path d="M67 86h28M67 98h16" stroke="#0F1C2E" stroke-width="6" stroke-linecap="round"/></g></svg>
 <div><h3>Apps móviles</h3><p>Aplicaciones para iOS y Android pensadas para el uso diario.</p></div></li>
-<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="38" cy="38" r="26" fill="none" stroke="#FF5B3A" stroke-width="13"/></g><g><circle cx="60" cy="60" r="26" fill="none" stroke="#FF8A2B" stroke-width="13"/></g><g><circle cx="82" cy="82" r="26" fill="none" stroke="#F5F3EF" stroke-width="13"/></g></svg>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="38" cy="38" r="26" fill="none" stroke="#3E74E0" stroke-width="13"/></g><g><circle cx="60" cy="60" r="26" fill="none" stroke="#7CC3DB" stroke-width="13"/></g><g><circle cx="82" cy="82" r="26" fill="none" stroke="#F7FAFC" stroke-width="13"/></g></svg>
 <div><h3>APIs e integraciones</h3><p>Conectamos tus sistemas para que los datos fluyan sin fricción.</p></div></li>
-<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="42" cy="42" r="36" fill="#FF5B3A"/></g><g><rect x="34" y="34" width="60" height="60" rx="12" fill="#FF8A2B"/></g><g><path d="M58 56L112 76L88 86L78 110Z" fill="#F5F3EF" stroke="#F5F3EF" stroke-width="7" stroke-linejoin="round"/></g></svg>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="42" cy="42" r="36" fill="#3E74E0"/></g><g><rect x="34" y="34" width="60" height="60" rx="12" fill="#7CC3DB"/></g><g><path d="M58 56L112 76L88 86L78 110Z" fill="#F7FAFC" stroke="#F7FAFC" stroke-width="7" stroke-linejoin="round"/></g></svg>
 <div><h3>Producto y UX</h3><p>Del problema a la interfaz: investigación, flujos y diseño.</p></div></li>
 </ul></div></section>
 
 <section class="capas" id="capas"><div class="w">
 <svg class="pila" data-on="0" viewBox="-230 -50 460 500" role="img" aria-label="Tres placas apiladas: interfaz arriba, lógica en medio y datos abajo">
-<g class="p2"><g transform="translate(0 210)"><path d="M-200 100V126L0 226V200Z" fill="#050607"/><path d="M200 100V126L0 226V200Z" fill="#2B3037"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#15181C"/><g fill="#FF8A2B"><rect x="20" y="22" width="160" height="22" rx="5"/><rect x="20" y="56" width="160" height="22" rx="5" fill="#5B6066"/><rect x="20" y="90" width="160" height="22" rx="5" fill="#5B6066"/><rect x="20" y="124" width="160" height="22" rx="5"/><rect x="20" y="158" width="160" height="22" rx="5" fill="#5B6066"/></g></g></g></g>
-<g class="p1"><g transform="translate(0 105)"><path d="M-200 100V126L0 226V200Z" fill="#B93318"/><path d="M200 100V126L0 226V200Z" fill="#DB4526"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#FF5B3A"/><path d="M45 155V100H155V45M100 100V155H155" fill="none" stroke="#15181C" stroke-width="9" stroke-linejoin="round"/><g fill="#F5F3EF"><rect x="27" y="137" width="36" height="36" rx="8"/><rect x="82" y="82" width="36" height="36" rx="8"/><rect x="137" y="27" width="36" height="36" rx="8"/><rect x="137" y="137" width="36" height="36" rx="8"/></g></g></g></g>
-<g class="p0"><path d="M-200 100V126L0 226V200Z" fill="#CFC8BB"/><path d="M200 100V126L0 226V200Z" fill="#E3DDD2"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#fff"/><rect width="200" height="26" fill="#15181C"/><circle cx="15" cy="13" r="5" fill="#FF5B3A"/><circle cx="31" cy="13" r="5" fill="#FF8A2B"/><rect x="18" y="44" width="96" height="16" rx="4" fill="#15181C"/><rect x="18" y="70" width="72" height="9" rx="4" fill="#C9CCD0"/><rect x="18" y="86" width="82" height="9" rx="4" fill="#C9CCD0"/><rect x="18" y="106" width="52" height="20" rx="10" fill="#FF5B3A"/><rect x="126" y="44" width="56" height="82" rx="8" fill="#FFB057"/><g fill="#EDE8DF"><rect x="18" y="142" width="48" height="42" rx="7"/><rect x="76" y="142" width="48" height="42" rx="7"/><rect x="134" y="142" width="48" height="42" rx="7"/></g></g></g>
+<g class="p2"><g transform="translate(0 210)"><path d="M-200 100V126L0 226V200Z" fill="#060D17"/><path d="M200 100V126L0 226V200Z" fill="#24364E"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#0F1C2E"/><g fill="#7CC3DB"><rect x="20" y="22" width="160" height="22" rx="5"/><rect x="20" y="56" width="160" height="22" rx="5" fill="#55657A"/><rect x="20" y="90" width="160" height="22" rx="5" fill="#55657A"/><rect x="20" y="124" width="160" height="22" rx="5"/><rect x="20" y="158" width="160" height="22" rx="5" fill="#55657A"/></g></g></g></g>
+<g class="p1"><g transform="translate(0 105)"><path d="M-200 100V126L0 226V200Z" fill="#264C9C"/><path d="M200 100V126L0 226V200Z" fill="#2F5DBD"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#3E74E0"/><path d="M45 155V100H155V45M100 100V155H155" fill="none" stroke="#0F1C2E" stroke-width="9" stroke-linejoin="round"/><g fill="#F7FAFC"><rect x="27" y="137" width="36" height="36" rx="8"/><rect x="82" y="82" width="36" height="36" rx="8"/><rect x="137" y="27" width="36" height="36" rx="8"/><rect x="137" y="137" width="36" height="36" rx="8"/></g></g></g></g>
+<g class="p0"><path d="M-200 100V126L0 226V200Z" fill="#B4C5D5"/><path d="M200 100V126L0 226V200Z" fill="#D3DFEA"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#fff"/><rect width="200" height="26" fill="#0F1C2E"/><circle cx="15" cy="13" r="5" fill="#3E74E0"/><circle cx="31" cy="13" r="5" fill="#7CC3DB"/><rect x="18" y="44" width="96" height="16" rx="4" fill="#0F1C2E"/><rect x="18" y="70" width="72" height="9" rx="4" fill="#C3CFDC"/><rect x="18" y="86" width="82" height="9" rx="4" fill="#C3CFDC"/><rect x="18" y="106" width="52" height="20" rx="10" fill="#3E74E0"/><rect x="126" y="44" width="56" height="82" rx="8" fill="#BFE0EE"/><g fill="#E4EDF5"><rect x="18" y="142" width="48" height="42" rx="7"/><rect x="76" y="142" width="48" height="42" rx="7"/><rect x="134" y="142" width="48" height="42" rx="7"/></g></g></g>
 </svg>
 <div><h2>Tres capas, un solo producto.</h2>
 <div class="ops">
@@ -183,15 +184,15 @@ footer nav a{padding:10px 0}
 <section id="proceso"><div class="w">
 <h2>Cómo trabajamos.</h2>
 <ol class="pasos">
-<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#E3DDD2"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M58 92Q66 62 84 48" stroke="#FFB057" stroke-width="10" stroke-linecap="round" fill="none"/></svg><h3>Descubrimos</h3><p>Entendemos tu negocio, tus usuarios y lo que hay que resolver.</p></li>
-<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#E3DDD2"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M29 108L56 92L76 116L100 90L122 116L146 92L171 108" fill="none" stroke="#F5F3EF" stroke-width="8" stroke-linejoin="round"/></svg><h3>Diseñamos</h3><p>Definimos flujos, interfaz y el contrato técnico antes de programar.</p></li>
-<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#E3DDD2"/><path d="M92 34Q88 20 78 16M102 32Q104 18 100 6M112 34Q117 22 126 18" stroke="#15181C" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="100" cy="94" r="60" fill="#fff" stroke="#15181C" stroke-width="10"/><rect x="82" y="66" width="17" height="17" rx="3" fill="#15181C"/><path d="M112 78V104L138 91Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="6" stroke-linejoin="round"/><path d="M27 118L56 106L76 130L100 106L122 130L146 106L173 118A74 74 0 0 1 27 138Z" fill="#FF5B3A"/><path d="M173 118C170 170 100 190 40 170A74 74 0 0 0 173 118Z" fill="#DB4526"/></svg><h3>Construimos</h3><p>Desarrollamos por etapas, con entregas que puedes ver y probar.</p></li>
-<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#E3DDD2"/><use href="#pollo" x="8" y="-6" width="184" height="217"/></svg><h3>Lanzamos y acompañamos</h3><p>Publicamos, medimos y seguimos mejorando contigo.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M58 92Q66 62 84 48" stroke="#FFB057" stroke-width="10" stroke-linecap="round" fill="none"/></svg><h3>Descubrimos</h3><p>Entendemos tu negocio, tus usuarios y lo que hay que resolver.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M29 108L56 92L76 116L100 90L122 116L146 92L171 108" fill="none" stroke="#F7FAFC" stroke-width="8" stroke-linejoin="round"/></svg><h3>Diseñamos</h3><p>Definimos flujos, interfaz y el contrato técnico antes de programar.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><path d="M92 34Q88 20 78 16M102 32Q104 18 100 6M112 34Q117 22 126 18" stroke="#0F1C2E" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="100" cy="94" r="60" fill="#fff" stroke="#0F1C2E" stroke-width="10"/><rect x="82" y="66" width="17" height="17" rx="3" fill="#0F1C2E"/><path d="M112 78V104L138 91Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="6" stroke-linejoin="round"/><path d="M27 118L56 106L76 130L100 106L122 130L146 106L173 118A74 74 0 0 1 27 138Z" fill="#FF5B3A"/><path d="M173 118C170 170 100 190 40 170A74 74 0 0 0 173 118Z" fill="#DB4526"/></svg><h3>Construimos</h3><p>Desarrollamos por etapas, con entregas que puedes ver y probar.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><use href="#pollo" x="8" y="-6" width="184" height="217"/></svg><h3>Lanzamos y acompañamos</h3><p>Publicamos, medimos y seguimos mejorando contigo.</p></li>
 </ol></div></section>
 
 <section class="fin" id="contacto">
 <div class="w"><h2>¿Tienes una idea? Hablemos.</h2><a class="btn" href="mailto:hola@campao.com.mx">Escríbenos</a></div>
-<svg viewBox="0 -20 200 236" aria-hidden="true" style="--cascara:#FF8A2B"><use href="#pollo" y="-20" width="200" height="236"/></svg>
+<svg viewBox="0 -20 200 236" aria-hidden="true"><use href="#pollo" y="-20" width="200" height="236"/></svg>
 </section>
 </main>
 
