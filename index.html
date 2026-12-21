@@ -4,184 +4,238 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campao Digital Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Desarrollo de software a la medida: sitios, aplicaciones e integraciones.">
+<meta name="theme-color" content="#FF5B3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0}
-a{text-decoration:none}
+:root{--coral:#FF5B3A;--naranja:#FF8A2B;--sol:#FFB057;--tinta:#15181C;--papel:#F5F3EF;--gris:#5B6066;--px:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:500 17px/1.55 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(46px,6.6vw,96px)}
+h2{font-size:clamp(38px,5.2vw,72px)}
+h3{font-size:clamp(23px,2.2vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+svg{display:block}
+.w{max-width:1280px;margin-inline:auto}
+section,footer{padding:clamp(72px,9vw,136px) var(--px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:28px;background:var(--tinta);color:var(--papel);font-weight:600;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.b{background:none;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.marca{display:flex;align-items:center;gap:10px;font-size:29px;font-weight:600;letter-spacing:-.035em;line-height:1}
+.marca svg{width:36px;height:42px}
+
+/* Portada: tres capas (fondo, medio, frente) */
+.hero{position:relative;overflow:clip;background:var(--coral);padding:0 var(--px);min-height:min(100svh,900px);display:flex;flex-direction:column}
+.capa{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.fondo{transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px + var(--s,0)*.34px),0)}
+.medio{transform:translate3d(calc(var(--mx,0)*18px),calc(var(--my,0)*12px + var(--s,0)*.17px),0)}
+.frente{transform:translate3d(calc(var(--mx,0)*46px),calc(var(--my,0)*20px - var(--s,0)*.06px),0)}
+.fondo svg{position:absolute;width:min(92vw,1180px);right:-12vw;top:50%;translate:0 -46%;overflow:visible}
+.pollo{position:absolute;width:min(43vw,600px);right:5vw;bottom:-1vw;overflow:visible}
+.cara{transform:translate(calc(var(--mx,0)*-2px),calc(var(--my,0)*2px))}
+.rasgos{transform:translate(calc(var(--mx,0)*-7px),calc(var(--my,0)*6px))}
+.ojo{transform-origin:126px 80px;animation:guino 5s infinite}
+@keyframes guino{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.loma{position:absolute;left:-6%;bottom:-60px;width:112%;height:clamp(170px,23vw,330px)}
+.px{position:absolute;border-radius:22%;box-shadow:inset -.35em -.35em 0 #0002}
+.nav,.texto{position:relative;z-index:2;width:100%}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.nav div{display:flex;align-items:center;gap:32px;font-weight:600}
+.nav div a:not(.btn){padding:10px 0}
+.nav .btn{min-height:46px;padding:0 22px}
+.texto{margin-block:auto;padding-block:32px clamp(150px,17vw,240px)}
+.texto>*{max-width:min(48vw,680px)}
+.texto p{font-size:clamp(18px,1.5vw,21px);max-width:min(40vw,500px);margin:26px 0 34px}
+.acc{display:flex;flex-wrap:wrap;gap:14px}
+
+.oscuro{background:var(--tinta);color:var(--papel)}
+.serv{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,84px) clamp(32px,6vw,96px);margin-top:clamp(44px,6vw,84px)}
+.serv li{display:grid;grid-template-columns:clamp(96px,11vw,150px) minmax(0,1fr);gap:clamp(20px,2.4vw,36px);align-items:center}
+.serv svg{width:100%;overflow:visible}
+.serv p{color:#C9CCD0;margin-top:8px}
+.serv g{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.serv li:hover g:first-child{transform:translate(-7px,-7px)}
+.serv li:hover g:last-child{transform:translate(7px,7px)}
+
+/* Las tres capas de un producto */
+.capas{background:var(--naranja)}
+.capas .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pila{width:100%;overflow:visible}
+.pila>g{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pila[data-on="0"] .p0,.pila[data-on="1"] .p0{transform:translateY(-34px)}
+.pila[data-on="1"] .p1{transform:translateY(-6px)}
+.pila[data-on="1"] .p2,.pila[data-on="2"] .p2{transform:translateY(28px)}
+.ops{margin-top:36px;display:grid;gap:8px}
+.ops button{font:inherit;color:inherit;text-align:left;border:0;background:none;padding:18px 22px;border-radius:20px;cursor:pointer;transition:background .25s,color .25s}
+.ops button span{display:block;margin-top:4px}
+.ops button b{font-size:clamp(23px,2.2vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.ops button:hover{background:#0001}
+.ops [aria-pressed=true],.ops [aria-pressed=true]:hover{background:var(--tinta);color:var(--papel)}
+
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
+.pasos svg{width:min(100%,210px);margin-bottom:22px;overflow:visible}
+.pasos p{color:var(--gris);margin-top:8px}
+
+.fin{position:relative;overflow:clip;background:var(--coral);padding-block:clamp(88px,11vw,170px)}
+.fin h2{font-size:clamp(46px,7.4vw,108px);max-width:9.5em}
+.fin .btn{margin-top:36px}
+.fin .w{position:relative;z-index:2}
+.fin svg{position:absolute;right:4vw;bottom:-9vw;width:min(34vw,470px)}
+footer{padding-block:48px}
+footer .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 28px}
+footer nav a{padding:10px 0}
+
+@media(max-width:760px){
+ .nav div a:not(.btn){display:none}
+ .hero{min-height:0}
+ .texto{padding-block:28px calc(74vw + 40px)}
+ .texto>*,.texto p{max-width:none}
+ .pollo{width:74vw;right:13vw;bottom:0}
+ .fondo svg{width:150vw;right:-25vw;top:auto;bottom:-50vw;translate:none}
+ .loma{height:33vw}
+ .px:nth-of-type(2){right:83vw!important;bottom:27%!important}
+ .serv,.capas .w{grid-template-columns:minmax(0,1fr)}
+ .pasos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
+ .ops{margin-inline:-12px}
+ .fin{padding-bottom:76vw}
+ .fin svg{width:64vw;right:18vw;bottom:-10vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div style="background: #F5F3EF; font-family: 'Space Grotesk', system-ui, sans-serif; color: #15181C">
 
-<nav style="background: #F5F3EF">
-<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
-<a href="#inicio" style="display: flex; align-items: center; gap: 10px; color: #15181C">
-<svg width="34" height="40" viewBox="0 -20 200 236" role="img" aria-label="Campao, ir al inicio">
-<g transform="translate(200 0) scale(-1 1)">
-<circle cx="100" cy="100" r="84" fill="#FF5B3A"></circle>
-<circle cx="116" cy="100" r="66" fill="#FFFFFF"></circle>
-<circle cx="100" cy="100" r="85" fill="none" stroke="#15181C" stroke-width="14"></circle>
-<g fill="none" stroke="#15181C" stroke-width="10" stroke-linecap="round">
-<path d="M110 16 Q106 4 96 -1"></path>
-<path d="M122 14 Q124 0 120 -10"></path>
-<path d="M134 17 Q139 5 148 2"></path>
-</g>
-<path d="M102 84 L102 120 L68 102 Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="8" stroke-linejoin="round"></path>
-<rect x="116" y="70" width="22" height="22" rx="4" fill="#15181C"></rect>
-</g>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="pollo" viewBox="0 -20 200 236"><g transform="translate(200 0) scale(-1 1)">
+<circle cx="100" cy="100" r="84" fill="var(--cascara,#FF5B3A)"/><circle cx="116" cy="100" r="66" fill="#fff"/>
+<circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="14"/>
+<path d="M110 16Q106 4 96-1M122 14Q124 0 120-10M134 17Q139 5 148 2" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+<path d="M102 84V120L68 102Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="8" stroke-linejoin="round"/>
+<rect x="116" y="70" width="22" height="22" rx="4" fill="#15181C"/></g></symbol>
 </svg>
-<span style="font-size: 28px; font-weight: 600; letter-spacing: -0.035em; line-height: 1">campao</span>
-</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
-<a href="#servicios" style="font-size: 16px; font-weight: 500; color: #15181C; padding: 10px 0">Servicios</a>
-<a href="#proceso" style="font-size: 16px; font-weight: 500; color: #15181C; padding: 10px 0">Proceso</a>
-<a href="#contacto" style="display: inline-flex; align-items: center; height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 22px; background: #15181C; color: #F5F3EF; font-size: 15px; font-weight: 600">Hablemos</a>
+
+<header class="hero" id="inicio">
+<div class="capa fondo" aria-hidden="true">
+<svg viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="500" fill="#FF6A40"/><circle cx="500" cy="500" r="385" fill="#FF7E45"/><circle cx="500" cy="500" r="270" fill="#FFB057"/></svg>
 </div>
+<div class="capa medio" aria-hidden="true">
+<svg class="pollo" viewBox="0 -20 200 236"><g transform="translate(200 0) scale(-1 1)">
+<circle cx="100" cy="100" r="84" fill="#FF5B3A"/>
+<path d="M100 12L139 42M38 38L92 43M12 100L58 77M38 162L59 124M100 188L93 157" stroke="#F5F3EF" stroke-width="5"/>
+<g class="cara"><circle cx="116" cy="100" r="66" fill="#fff"/><path d="M116 166A66 66 0 0 0 182 100A78 78 0 0 1 70 147A66 66 0 0 0 116 166Z" fill="#E9E4DB"/></g>
+<circle cx="100" cy="100" r="86" fill="none" stroke="#15181C" stroke-width="12"/>
+<path d="M107 18Q103 6 94 1M116 16Q117 3 114-8M125 18Q129 7 138 3" fill="none" stroke="#15181C" stroke-width="7" stroke-linecap="round"/>
+<g class="rasgos"><path d="M102 87V117L72 102Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="8" stroke-linejoin="round"/><rect class="ojo" x="118" y="72" width="16" height="16" rx="3" fill="#15181C"/></g>
+</g></svg>
 </div>
+<div class="capa frente" aria-hidden="true">
+<svg class="loma" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 190C220 250 420 230 620 150S1010 40 1200 110V300H0Z" fill="#15181C"/></svg>
+<i class="px" style="width:clamp(38px,5.4vw,82px);aspect-ratio:1;right:3vw;bottom:36%;background:#F5F3EF;rotate:12deg"></i>
+<i class="px" style="width:clamp(26px,3.4vw,52px);aspect-ratio:1;right:45vw;bottom:19%;background:#FF8A2B;rotate:-14deg"></i>
+<i class="px" style="width:clamp(16px,1.9vw,28px);aspect-ratio:1;right:4vw;bottom:60%;background:#15181C;rotate:20deg"></i>
+</div>
+<nav class="nav w" aria-label="Principal">
+<a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#pollo"/></svg>campao</a>
+<div><a href="#servicios">Servicios</a><a href="#capas">Capas</a><a href="#proceso">Proceso</a><a class="btn" href="#contacto">Hablemos</a></div>
 </nav>
+<div class="texto w">
+<h1>Desarrollo de software a la medida.</h1>
+<p>Diseñamos, construimos y mantenemos productos digitales: sitios, aplicaciones e integraciones pensadas para el negocio de cada cliente.</p>
+<div class="acc"><a class="btn" href="#contacto">Cuéntanos tu proyecto</a><a class="btn b" href="#servicios">Ver servicios</a></div>
+</div>
+</header>
 
-<section id="inicio" style="background: #F5F3EF">
-<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 40px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.36em; color: #5B6066">DIGITAL STUDIO</div>
-<h1 style="margin: 0; font-size: clamp(44px, 7vw, 84px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #15181C">Desarrollo de software <span style="color: #FF5B3A">a la medida.</span></h1>
-<p style="margin: 0; max-width: 520px; font-size: 19px; font-weight: 500; line-height: 1.5; color: #5B6066">Diseñamos, construimos y mantenemos productos digitales: sitios, aplicaciones e integraciones pensadas para el negocio de cada cliente.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; height: 54px; box-sizing: border-box; padding: 0 28px; border-radius: 27px; background: #FF5B3A; color: #15181C; font-size: 17px; font-weight: 600">Cuéntanos tu proyecto</a>
-<a href="#servicios" style="display: inline-flex; align-items: center; justify-content: center; height: 54px; box-sizing: border-box; padding: 0 28px; border-radius: 27px; border: 2px solid #15181C; color: #15181C; font-size: 17px; font-weight: 600">Ver servicios</a>
-</div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; justify-content: center">
-<div style="position: relative; width: 100%; max-width: 400px">
-<svg viewBox="0 -20 200 236" style="display: block; width: 100%; height: auto" role="img" aria-label="Isotipo de Campao: un pollito con mechón y pico naranja dentro de un círculo">
-<g transform="translate(200 0) scale(-1 1)">
-<circle cx="100" cy="100" r="84" fill="#FF5B3A"></circle>
-<g stroke="#F5F3EF" stroke-width="5">
-<line x1="100" y1="12" x2="139.23" y2="42.51"></line>
-<line x1="37.77" y1="37.77" x2="91.78" y2="42.93"></line>
-<line x1="12" y1="100" x2="58.51" y2="76.77"></line>
-<line x1="37.77" y1="162.23" x2="58.93" y2="124.22"></line>
-<line x1="100" y1="188" x2="92.77" y2="157.49"></line>
-</g>
-<circle cx="116" cy="100" r="66" fill="#FFFFFF"></circle>
-<circle cx="100" cy="100" r="86" fill="none" stroke="#15181C" stroke-width="12"></circle>
-<g fill="none" stroke="#15181C" stroke-width="7" stroke-linecap="round">
-<path d="M107 18 Q103 6 94 1"></path>
-<path d="M116 16 Q117 3 114 -8"></path>
-<path d="M125 18 Q129 7 138 3"></path>
-</g>
-<path d="M102 87 L102 117 L72 102 Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="8" stroke-linejoin="round"></path>
-<rect x="118" y="72" width="16" height="16" rx="3" fill="#15181C"></rect>
-</g>
+<main>
+<section class="oscuro" id="servicios"><div class="w">
+<h2>Lo que construimos.</h2>
+<ul class="serv">
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="4" y="10" width="84" height="62" rx="9" fill="#FF5B3A"/></g><g><rect x="18" y="27" width="84" height="62" rx="9" fill="#FF8A2B"/></g><g><rect x="32" y="44" width="84" height="62" rx="9" fill="#F5F3EF"/><path d="M42 55h8M54 55h8" stroke="#FF5B3A" stroke-width="6" stroke-linecap="round"/><path d="M43 72h40M43 84h26" stroke="#15181C" stroke-width="6" stroke-linecap="round"/><rect x="90" y="69" width="16" height="26" rx="4" fill="#FFB057"/></g></svg>
+<div><h3>Desarrollo web</h3><p>Sitios y plataformas rápidas, accesibles y fáciles de mantener.</p></div></li>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="10" y="4" width="50" height="86" rx="11" fill="#FF5B3A"/></g><g><rect x="33" y="16" width="50" height="86" rx="11" fill="#FF8A2B"/></g><g><rect x="56" y="28" width="50" height="86" rx="11" fill="#F5F3EF"/><path d="M75 37h12" stroke="#15181C" stroke-width="4" stroke-linecap="round"/><rect x="64" y="48" width="34" height="26" rx="6" fill="#FF5B3A"/><path d="M67 86h28M67 98h16" stroke="#15181C" stroke-width="6" stroke-linecap="round"/></g></svg>
+<div><h3>Apps móviles</h3><p>Aplicaciones para iOS y Android pensadas para el uso diario.</p></div></li>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="38" cy="38" r="26" fill="none" stroke="#FF5B3A" stroke-width="13"/></g><g><circle cx="60" cy="60" r="26" fill="none" stroke="#FF8A2B" stroke-width="13"/></g><g><circle cx="82" cy="82" r="26" fill="none" stroke="#F5F3EF" stroke-width="13"/></g></svg>
+<div><h3>APIs e integraciones</h3><p>Conectamos tus sistemas para que los datos fluyan sin fricción.</p></div></li>
+<li><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="42" cy="42" r="36" fill="#FF5B3A"/></g><g><rect x="34" y="34" width="60" height="60" rx="12" fill="#FF8A2B"/></g><g><path d="M58 56L112 76L88 86L78 110Z" fill="#F5F3EF" stroke="#F5F3EF" stroke-width="7" stroke-linejoin="round"/></g></svg>
+<div><h3>Producto y UX</h3><p>Del problema a la interfaz: investigación, flujos y diseño.</p></div></li>
+</ul></div></section>
+
+<section class="capas" id="capas"><div class="w">
+<svg class="pila" data-on="0" viewBox="-230 -50 460 500" role="img" aria-label="Tres placas apiladas: interfaz arriba, lógica en medio y datos abajo">
+<g class="p2"><g transform="translate(0 210)"><path d="M-200 100V126L0 226V200Z" fill="#050607"/><path d="M200 100V126L0 226V200Z" fill="#2B3037"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#15181C"/><g fill="#FF8A2B"><rect x="20" y="22" width="160" height="22" rx="5"/><rect x="20" y="56" width="160" height="22" rx="5" fill="#5B6066"/><rect x="20" y="90" width="160" height="22" rx="5" fill="#5B6066"/><rect x="20" y="124" width="160" height="22" rx="5"/><rect x="20" y="158" width="160" height="22" rx="5" fill="#5B6066"/></g></g></g></g>
+<g class="p1"><g transform="translate(0 105)"><path d="M-200 100V126L0 226V200Z" fill="#B93318"/><path d="M200 100V126L0 226V200Z" fill="#DB4526"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#FF5B3A"/><path d="M45 155V100H155V45M100 100V155H155" fill="none" stroke="#15181C" stroke-width="9" stroke-linejoin="round"/><g fill="#F5F3EF"><rect x="27" y="137" width="36" height="36" rx="8"/><rect x="82" y="82" width="36" height="36" rx="8"/><rect x="137" y="27" width="36" height="36" rx="8"/><rect x="137" y="137" width="36" height="36" rx="8"/></g></g></g></g>
+<g class="p0"><path d="M-200 100V126L0 226V200Z" fill="#CFC8BB"/><path d="M200 100V126L0 226V200Z" fill="#E3DDD2"/><g transform="matrix(1 .5 -1 .5 0 0)"><rect width="200" height="200" fill="#fff"/><rect width="200" height="26" fill="#15181C"/><circle cx="15" cy="13" r="5" fill="#FF5B3A"/><circle cx="31" cy="13" r="5" fill="#FF8A2B"/><rect x="18" y="44" width="96" height="16" rx="4" fill="#15181C"/><rect x="18" y="70" width="72" height="9" rx="4" fill="#C9CCD0"/><rect x="18" y="86" width="82" height="9" rx="4" fill="#C9CCD0"/><rect x="18" y="106" width="52" height="20" rx="10" fill="#FF5B3A"/><rect x="126" y="44" width="56" height="82" rx="8" fill="#FFB057"/><g fill="#EDE8DF"><rect x="18" y="142" width="48" height="42" rx="7"/><rect x="76" y="142" width="48" height="42" rx="7"/><rect x="134" y="142" width="48" height="42" rx="7"/></g></g></g>
 </svg>
-<div style="position: absolute; right: -4%; top: 14%; width: 22px; height: 22px; border-radius: 5px; background: #15181C"></div>
-<div style="position: absolute; right: -9%; top: 24%; width: 14px; height: 14px; border-radius: 4px; background: #FF8A2B"></div>
-<div style="position: absolute; left: -6%; bottom: 12%; width: 18px; height: 18px; border-radius: 4px; background: #FF5B3A"></div>
-</div>
-</div>
-</div>
+<div><h2>Tres capas, un solo producto.</h2>
+<div class="ops">
+<button type="button" id="op0" aria-pressed="true"><b>Interfaz</b><span>Lo que ven y tocan tus usuarios.</span></button>
+<button type="button" id="op1" aria-pressed="false"><b>Lógica</b><span>Las reglas de tu negocio y las conexiones con otros sistemas.</span></button>
+<button type="button" id="op2" aria-pressed="false"><b>Datos</b><span>La información que sostiene todo lo demás.</span></button>
+</div></div>
+</div></section>
+
+<section id="proceso"><div class="w">
+<h2>Cómo trabajamos.</h2>
+<ol class="pasos">
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#E3DDD2"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M58 92Q66 62 84 48" stroke="#FFB057" stroke-width="10" stroke-linecap="round" fill="none"/></svg><h3>Descubrimos</h3><p>Entendemos tu negocio, tus usuarios y lo que hay que resolver.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#E3DDD2"/><path d="M100 18C146 18 174 84 174 128A74 74 0 0 1 26 128C26 84 54 18 100 18Z" fill="#FF5B3A"/><path d="M152 72C166 160 100 190 40 170A74 74 0 0 0 174 128C174 110 166 88 152 72Z" fill="#DB4526"/><path d="M29 108L56 92L76 116L100 90L122 116L146 92L171 108" fill="none" stroke="#F5F3EF" stroke-width="8" stroke-linejoin="round"/></svg><h3>Diseñamos</h3><p>Definimos flujos, interfaz y el contrato técnico antes de programar.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#E3DDD2"/><path d="M92 34Q88 20 78 16M102 32Q104 18 100 6M112 34Q117 22 126 18" stroke="#15181C" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="100" cy="94" r="60" fill="#fff" stroke="#15181C" stroke-width="10"/><rect x="82" y="66" width="17" height="17" rx="3" fill="#15181C"/><path d="M112 78V104L138 91Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="6" stroke-linejoin="round"/><path d="M27 118L56 106L76 130L100 106L122 130L146 106L173 118A74 74 0 0 1 27 138Z" fill="#FF5B3A"/><path d="M173 118C170 170 100 190 40 170A74 74 0 0 0 173 118Z" fill="#DB4526"/></svg><h3>Construimos</h3><p>Desarrollamos por etapas, con entregas que puedes ver y probar.</p></li>
+<li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#E3DDD2"/><use href="#pollo" x="8" y="-6" width="184" height="217"/></svg><h3>Lanzamos y acompañamos</h3><p>Publicamos, medimos y seguimos mejorando contigo.</p></li>
+</ol></div></section>
+
+<section class="fin" id="contacto">
+<div class="w"><h2>¿Tienes una idea? Hablemos.</h2><a class="btn" href="#contacto">Escríbenos</a></div>
+<svg viewBox="0 -20 200 236" aria-hidden="true" style="--cascara:#FF8A2B"><use href="#pollo" y="-20" width="200" height="236"/></svg>
 </section>
+</main>
 
-<section id="servicios" style="background: #15181C">
-<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 40px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.36em; color: #FF8A2B">SERVICIOS</div>
-<h2 style="margin: 0; font-size: clamp(34px, 5vw, 56px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; color: #F5F3EF">Lo que construimos.</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="box-sizing: border-box; padding: 28px; border-radius: 18px; border: 1.5px solid #5B6066; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 28px; height: 28px; border-radius: 6px; background: #FF8A2B"></div>
-<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #F5F3EF">Desarrollo web</div>
-<div style="font-size: 16px; font-weight: 500; line-height: 1.5; color: #C9CCD0">Sitios y plataformas rápidas, accesibles y fáciles de mantener.</div>
-</div>
-<div style="box-sizing: border-box; padding: 28px; border-radius: 18px; border: 1.5px solid #5B6066; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 28px; height: 28px; border-radius: 6px; background: #FF5B3A"></div>
-<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #F5F3EF">Apps móviles</div>
-<div style="font-size: 16px; font-weight: 500; line-height: 1.5; color: #C9CCD0">Aplicaciones para iOS y Android pensadas para el uso diario.</div>
-</div>
-<div style="box-sizing: border-box; padding: 28px; border-radius: 18px; border: 1.5px solid #5B6066; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 28px; height: 28px; border-radius: 6px; background: #FF8A2B"></div>
-<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #F5F3EF">APIs e integraciones</div>
-<div style="font-size: 16px; font-weight: 500; line-height: 1.5; color: #C9CCD0">Conectamos tus sistemas para que los datos fluyan sin fricción.</div>
-</div>
-<div style="box-sizing: border-box; padding: 28px; border-radius: 18px; border: 1.5px solid #5B6066; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 28px; height: 28px; border-radius: 6px; background: #FF5B3A"></div>
-<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #F5F3EF">Producto y UX</div>
-<div style="font-size: 16px; font-weight: 500; line-height: 1.5; color: #C9CCD0">Del problema a la interfaz: investigación, flujos y diseño.</div>
-</div>
-</div>
-</div>
-</section>
+<footer class="oscuro"><div class="w">
+<a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#pollo"/></svg>campao</a>
+<nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#capas">Capas</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a></nav>
+<span>© 2026 Campao Digital Studio · [correo]</span>
+</div></footer>
 
-<section id="proceso" style="background: #F5F3EF">
-<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 40px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.36em; color: #5B6066">PROCESO</div>
-<h2 style="margin: 0; font-size: clamp(34px, 5vw, 56px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; color: #15181C">Cómo trabajamos.</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 3px solid #15181C">
-<div style="font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #FF5B3A">01</div>
-<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #15181C">Descubrimos</div>
-<div style="font-size: 16px; font-weight: 500; line-height: 1.5; color: #5B6066">Entendemos tu negocio, tus usuarios y lo que hay que resolver.</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 3px solid #15181C">
-<div style="font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #FF5B3A">02</div>
-<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #15181C">Diseñamos</div>
-<div style="font-size: 16px; font-weight: 500; line-height: 1.5; color: #5B6066">Definimos flujos, interfaz y el contrato técnico antes de programar.</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 3px solid #15181C">
-<div style="font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #FF5B3A">03</div>
-<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #15181C">Construimos</div>
-<div style="font-size: 16px; font-weight: 500; line-height: 1.5; color: #5B6066">Desarrollamos por etapas, con entregas que puedes ver y probar.</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 3px solid #15181C">
-<div style="font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #FF5B3A">04</div>
-<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #15181C">Lanzamos y acompañamos</div>
-<div style="font-size: 16px; font-weight: 500; line-height: 1.5; color: #5B6066">Publicamos, medimos y seguimos mejorando contigo.</div>
-</div>
-</div>
-</div>
-</section>
+<script>
+{
+  // Selector de capas
+  const pila = document.querySelector('.pila'), ops = [...document.querySelectorAll('.ops button')];
+  ops.forEach((b, i) => b.addEventListener('click', () => {
+    pila.dataset.on = i;
+    ops.forEach(o => o.setAttribute('aria-pressed', o === b));
+  }));
 
-<section id="contacto" style="background: #FF5B3A">
-<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
-<h2 style="margin: 0; flex: 1 1 420px; font-size: clamp(38px, 6vw, 68px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #15181C">¿Tienes una idea? Hablemos.</h2>
-<a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; height: 58px; box-sizing: border-box; padding: 0 34px; border-radius: 29px; background: #15181C; color: #F5F3EF; font-size: 18px; font-weight: 600">Escríbenos</a>
-</div>
-</section>
-
-<footer style="background: #15181C">
-<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px">
-<div style="display: flex; align-items: center; gap: 12px">
-<svg width="40" height="47" viewBox="0 -20 200 236" role="img" aria-label="Campao">
-<g transform="translate(200 0) scale(-1 1)">
-<circle cx="100" cy="100" r="84" fill="#FF5B3A"></circle>
-<circle cx="116" cy="100" r="66" fill="#F5F3EF"></circle>
-<circle cx="100" cy="100" r="85" fill="none" stroke="#F5F3EF" stroke-width="14"></circle>
-<g fill="none" stroke="#F5F3EF" stroke-width="10" stroke-linecap="round">
-<path d="M110 16 Q106 4 96 -1"></path>
-<path d="M122 14 Q124 0 120 -10"></path>
-<path d="M134 17 Q139 5 148 2"></path>
-</g>
-<path d="M102 84 L102 120 L68 102 Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="8" stroke-linejoin="round"></path>
-<rect x="116" y="70" width="22" height="22" rx="4" fill="#15181C"></rect>
-</g>
-</svg>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="font-size: 26px; font-weight: 600; letter-spacing: -0.035em; line-height: 0.9; color: #F5F3EF">campao</div>
-<div style="font-size: 10px; font-weight: 500; letter-spacing: 0.36em; color: #FF8A2B">DIGITAL STUDIO</div>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 28px">
-<a href="#servicios" style="font-size: 15px; font-weight: 500; color: #C9CCD0; padding: 8px 0">Servicios</a>
-<a href="#proceso" style="font-size: 15px; font-weight: 500; color: #C9CCD0; padding: 8px 0">Proceso</a>
-<a href="#contacto" style="font-size: 15px; font-weight: 500; color: #C9CCD0; padding: 8px 0">Contacto</a>
-</div>
-<div style="font-size: 14px; font-weight: 500; color: #C9CCD0">© 2026 Campao Digital Studio · [correo]</div>
-</div>
-</footer>
-
-</div>
+  // Profundidad de la portada: cursor y scroll
+  const hero = document.querySelector('.hero');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const meta = { x: 0, y: 0 }, pos = { x: 0, y: 0 };
+    let activo = false;
+    const paso = () => {
+      pos.x += (meta.x - pos.x) * .09;
+      pos.y += (meta.y - pos.y) * .09;
+      hero.style.setProperty('--mx', pos.x.toFixed(4));
+      hero.style.setProperty('--my', pos.y.toFixed(4));
+      hero.style.setProperty('--s', Math.min(Math.max(scrollY, 0), hero.offsetHeight));
+      activo = Math.abs(meta.x - pos.x) + Math.abs(meta.y - pos.y) > .001;
+      if (activo) requestAnimationFrame(paso);
+    };
+    const mover = () => { if (!activo) { activo = true; requestAnimationFrame(paso); } };
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      meta.x = e.clientX / innerWidth * 2 - 1;
+      meta.y = e.clientY / innerHeight * 2 - 1;
+      mover();
+    });
+    hero.addEventListener('pointerleave', () => { meta.x = meta.y = 0; mover(); });
+    addEventListener('scroll', mover, { passive: true });
+    mover();
+  }
+}
+</script>
 </body>
 </html>
