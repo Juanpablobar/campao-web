@@ -82,17 +82,25 @@ button.btn{border:0;font:inherit;cursor:pointer}
 
 /* Proyectos */
 .proyectos{background:var(--hielo)}
+.cabeza{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .intro{color:var(--gris);max-width:34em;margin-top:18px;font-size:clamp(17px,1.5vw,20px)}
-.obras{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,72px)}
-.obras a{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 #0F1C2E14,0 10px 30px -18px #0F1C2E55;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.obras a:hover{transform:translateY(-6px);box-shadow:0 1px 0 #0F1C2E14,0 24px 44px -20px #0F1C2E66}
-.ventana{position:relative;padding-top:26px;background:var(--tinta)}
-.ventana::before{content:"";position:absolute;left:14px;top:9px;width:8px;height:8px;border-radius:50%;background:#FF5B3A;box-shadow:14px 0 #FF8A2B,28px 0 #7CC3DB}
+.flechas{display:flex;gap:10px;flex:none}
+.flechas button{width:52px;height:52px;border-radius:50%;border:0;background:var(--tinta);color:var(--papel);font-family:inherit;font-size:22px;font-weight:600;line-height:1;cursor:pointer;transition:opacity .2s,transform .2s}
+.flechas button:hover:not(:disabled){transform:translateY(-2px)}
+.flechas button:disabled{opacity:.25;cursor:default}
+.obras{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(250px,26vw,330px);gap:20px;margin:clamp(28px,3.5vw,48px) calc(-1*var(--px)) 0;padding:8px var(--px) 28px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--px);scrollbar-width:none;contain:paint}
+.obras::-webkit-scrollbar{display:none}
+.obras li{scroll-snap-align:start}
+.obras a{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #0F1C2E14,0 10px 24px -16px #0F1C2E55;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.obras a:hover{transform:translateY(-5px);box-shadow:0 1px 0 #0F1C2E14,0 20px 34px -18px #0F1C2E66}
+.ventana{position:relative;padding-top:20px;background:var(--tinta)}
+.ventana::before{content:"";position:absolute;left:12px;top:7px;width:6px;height:6px;border-radius:50%;background:#FF5B3A;box-shadow:11px 0 #FF8A2B,22px 0 #7CC3DB}
 .ventana img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.dato{display:flex;flex-direction:column;gap:6px;padding:22px 26px 26px;flex:1}
-.dato .giro{color:var(--profundo);font-weight:600;font-size:15px}
+.dato{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;flex:1;font-size:15px;line-height:1.45}
+.dato h3{font-size:22px}
+.dato .giro{color:var(--profundo);font-weight:600;font-size:13px}
 .dato p:not(.giro){color:var(--gris)}
-.ver{margin-top:auto;padding-top:10px;font-weight:600}
+.ver{margin-top:auto;padding-top:8px;font-weight:600}
 .obras a:hover .ver{text-decoration:underline;text-underline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
@@ -121,7 +129,9 @@ footer nav a{padding:10px 0}
  .fondo svg{width:150vw;right:-25vw;top:auto;bottom:-50vw;translate:none}
  .loma{height:33vw}
  .px:nth-of-type(2){right:83vw!important;bottom:27%!important}
- .serv,.obras{grid-template-columns:minmax(0,1fr)}
+ .serv{grid-template-columns:minmax(0,1fr)}
+ .obras{grid-auto-columns:76vw}
+ .flechas{display:none}
  .pasos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
  .fin{padding-bottom:76vw}
  .fin svg{width:64vw;right:18vw;bottom:-10vw}
@@ -187,19 +197,20 @@ footer nav a{padding:10px 0}
 
 
 <section class="proyectos" id="proyectos"><div class="w">
-<h2>Proyectos.</h2>
-<p class="intro">Sitios de muestra que diseñamos para distintos giros. Todos funcionan: ábrelos y pruébalos.</p>
-<ul class="obras">
+<div class="cabeza"><div><h2>Proyectos.</h2>
+<p class="intro">Sitios de muestra que diseñamos para distintos giros. Todos funcionan: ábrelos y pruébalos.</p></div>
+<div class="flechas"><button type="button" id="ant" aria-label="Proyectos anteriores" aria-controls="obras">←</button><button type="button" id="sig" aria-label="Más proyectos" aria-controls="obras">→</button></div></div>
+<ul class="obras" id="obras" aria-label="Proyectos" tabindex="0">
 <li><a href="https://juanpablobar.github.io/tallo-largo/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/tallo-largo.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Tallo Largo"></div><div class="dato"><h3>Tallo Largo</h3><p class="giro">Florería · Querétaro</p><p>Arma tu ramo flor por flor y pide entrega el mismo día.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/cascara/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/cascara.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Cáscara"></div><div class="dato"><h3>Cáscara</h3><p class="giro">Fundas para celular</p><p>Catálogo donde pelas cada funda y combinas dos frutas.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/organdi-novias/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/organdi-novias.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Organdí"></div><div class="dato"><h3>Organdí</h3><p class="giro">Vestidos de novia · CDMX, Guadalajara y Mérida</p><p>Catálogo con favoritos y el bordado escondido de cada vestido.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/papeleria-borron/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/papeleria-borron.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Borrón"></div><div class="dato"><h3>Borrón</h3><p class="giro">Papelería · CDMX, Guadalajara y Oaxaca</p><p>Tienda en línea con libretas grabadas con tus iniciales.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
+<li><a href="https://juanpablobar.github.io/pulpa-maquillaje/casa-grana/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/casa-grana.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Casa Grana"></div><div class="dato"><h3>Casa Grana</h3><p class="giro">Maquillaje</p><p>Probador con tu cámara para elegir entre doce tonos de rojo.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
 <li><a href="https://juanpablobar.github.io/la-chueca/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/la-chueca.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de La Chueca"></div><div class="dato"><h3>La Chueca</h3><p class="giro">Pizzería · Guadalajara</p><p>Estira tu propia pizza: entre más chueca quede, más descuento.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
 <li><a href="https://juanpablobar.github.io/bocabierta-dental/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/bocabierta-dental.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Bocabierta"></div><div class="dato"><h3>Bocabierta</h3><p class="giro">Clínica dental · CDMX y Querétaro</p><p>Precios a la vista y un diente interactivo que te dice qué consulta agendar.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
 <li><a href="https://juanpablobar.github.io/optica-miralto/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/optica-miralto.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Miralto"></div><div class="dato"><h3>Miralto</h3><p class="giro">Óptica · Ciudad de México</p><p>Cuestionario y prueba visual para saber si necesitas lentes, y probador de monturas.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
-<li><a href="https://juanpablobar.github.io/papeleria-borron/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/papeleria-borron.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Borrón"></div><div class="dato"><h3>Borrón</h3><p class="giro">Papelería · CDMX, Guadalajara y Oaxaca</p><p>Tienda en línea con libretas grabadas con tus iniciales.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
 <li><a href="https://juanpablobar.github.io/verbena-eventos/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/verbena-eventos.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Verbena"></div><div class="dato"><h3>Verbena</h3><p class="giro">Casa de recepciones · Querétaro</p><p>Espacios, servicios incluidos y cotización para bodas y cenas de empresa.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
-<li><a href="https://juanpablobar.github.io/organdi-novias/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/organdi-novias.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Organdí"></div><div class="dato"><h3>Organdí</h3><p class="giro">Vestidos de novia · CDMX, Guadalajara y Mérida</p><p>Catálogo con favoritos y el bordado escondido de cada vestido.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
 <li><a href="https://juanpablobar.github.io/doble-llave/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/doble-llave.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Doble Llave"></div><div class="dato"><h3>Doble Llave</h3><p class="giro">Cuartos de escape · CDMX y Guadalajara</p><p>Un cuarto de práctica en 3D que se juega en el navegador antes de reservar.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
-<li><a href="https://juanpablobar.github.io/cascara/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/cascara.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Cáscara"></div><div class="dato"><h3>Cáscara</h3><p class="giro">Fundas para celular</p><p>Catálogo donde pelas cada funda y combinas dos frutas.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
-<li><a href="https://juanpablobar.github.io/pulpa-maquillaje/casa-grana/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/casa-grana.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Casa Grana"></div><div class="dato"><h3>Casa Grana</h3><p class="giro">Maquillaje</p><p>Probador con tu cámara para elegir entre doce tonos de rojo.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
 </ul></div></section>
 
 <section id="proceso"><div class="w">
@@ -235,6 +246,14 @@ footer nav a{padding:10px 0}
     copiar.textContent = '¡Correo copiado!';
     setTimeout(() => copiar.textContent = txt, 2200);
   });
+
+  // Carrusel de proyectos
+  const obras = document.getElementById('obras'), ant = document.getElementById('ant'), sig = document.getElementById('sig');
+  const ancho = () => obras.firstElementChild.offsetWidth + parseFloat(getComputedStyle(obras).columnGap);
+  const estado = () => { ant.disabled = obras.scrollLeft < 4; sig.disabled = obras.scrollLeft + obras.clientWidth > obras.scrollWidth - 4; };
+  ant.addEventListener('click', () => obras.scrollBy({ left: -ancho() * Math.max(1, Math.floor(obras.clientWidth / ancho()) - 1) }));
+  sig.addEventListener('click', () => obras.scrollBy({ left: ancho() * Math.max(1, Math.floor(obras.clientWidth / ancho()) - 1) }));
+  let espera; obras.addEventListener('scroll', () => { estado(); clearTimeout(espera); espera = setTimeout(estado, 150); }, { passive: true }); addEventListener('resize', estado); estado();
 
   // Profundidad de la portada: cursor y scroll
   const hero = document.querySelector('.hero');
