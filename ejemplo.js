@@ -143,10 +143,10 @@
   const revisar = (giro, nombre) => {
     if (llano(giro).replace(/[^a-z]/g, '').length < 2) return ['giro', 'Escribe a qué se dedica tu negocio, por ejemplo “barbería”.'];
     for (const [campo, v] of [['giro', giro], ['nombre', nombre]]) {
-      if (!/^[\p{L}\p{N} .,&'’\-/]*$/u.test(v) || /\d{5,}|www|https?|\.(com|mx|net|org)\b/i.test(v)) return [campo, 'Usa solo letras y números, sin enlaces, correos ni teléfonos.'];
-      if (palabras(v).some(p => GROSERIAS.test(p))) return [campo, 'Hay una palabra que no podemos usar aquí. Prueba con otra.'];
-      if (DELICADOS.test(llano(v))) return [campo, 'Para este tipo de negocio no hacemos ejemplos automáticos. Escríbenos y lo revisamos contigo.'];
-      if (MARCAS.test(llano(v).replace(/[^a-z0-9]+/g, ' '))) return [campo, 'Eso parece una marca registrada. Usa el nombre de tu propio negocio.'];
+      if (!/^[\p{L}\p{N} .,&'’\-/]*$/u.test(v) || /\d{5,}|www|https?|\.(com|mx|net|org)\b/i.test(v)) return [campo, 'Usa solo letras y números, sin enlaces, correos ni teléfonos.', 'formato'];
+      if (palabras(v).some(p => GROSERIAS.test(p))) return [campo, 'Hay una palabra que no podemos usar aquí. Prueba con otra.', 'groseria'];
+      if (DELICADOS.test(llano(v))) return [campo, 'Para este tipo de negocio no hacemos ejemplos automáticos. Escríbenos y lo revisamos contigo.', 'delicado'];
+      if (MARCAS.test(llano(v).replace(/[^a-z0-9]+/g, ' '))) return [campo, 'Eso parece una marca registrada. Usa el nombre de tu propio negocio.', 'marca'];
     }
   };
   const buscar = giro => {
@@ -215,7 +215,8 @@ ${[
   const $ = id => document.getElementById(id);
   const forma = $('forma'), error = $('error'), quedan = $('quedan'), res = $('resultado'), marco = $('marco'), caja = $('caja');
   let actual = null;
-  const contar = path => window.goatcounter?.count?.({ path, title: 'Sitio de ejemplo', event: true });
+  // Solo se cuentan etiquetas fijas, nunca el giro ni el nombre que se escriben
+  const contar = (path, title) => window.goatcounter?.count?.({ path, title: 'Sitio de ejemplo: ' + title, event: true });
   const wa = t => 'https://wa.me/522841241113?text=' + encodeURIComponent(t);
   const restantes = () => Math.max(0, MAX - uso().n);
   const estado = () => {
@@ -237,10 +238,11 @@ ${[
   forma.addEventListener('submit', e => {
     e.preventDefault();
     const giro = limpio($('giro').value), nombre = limpio($('nombre').value), mal = revisar(giro, nombre);
-    if (mal) return fallo(...mal);
+    if (mal) { if (mal[2]) contar('ejemplo-rechazado-' + mal[2], 'rechazado, ' + mal[2]); return fallo(...mal); }
     fallo();
     if (!restantes()) return estado();
     gastar(); estado();
+    if (!restantes()) contar('ejemplo-limite', 'llegó al límite del día');
     const k = buscar(giro), g = k ? G[k] : OTRO;
     actual = { g, nombre, estilo: g.e };
     $('titulo').textContent = nombre ? `Así podría verse ${nombre}.` : 'Así podría verse tu negocio.';
@@ -248,7 +250,7 @@ ${[
     $('quiero').href = wa(`Hola, vi el sitio de ejemplo para mi negocio${nombre ? ` "${nombre}"` : ''} (${giro}). Quiero un sitio así.`);
     const pag = $('pagina'); pag.hidden = !g.pag; if (g.pag) pag.href = `/sitios-web-para-${g.pag}.html`;
     res.hidden = false; pintar();
-    contar('ejemplo-' + (k || 'otro'));
+    contar('ejemplo-giro-' + (k || 'sin-reconocer'), k || 'giro sin reconocer');
     $('titulo').focus({ preventScroll: true });
     res.scrollIntoView();
   });
