@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sitios web para negocios locales en México | Campao</title>
-<meta name="description" content="Sitios web para negocios locales: que te encuentren en Google, vean lo que ofreces y te contacten en un clic.">
+<title>Páginas web para negocios locales en México | Campao</title>
+<meta name="description" content="Hacemos la página web de tu negocio local desde $4,900 con IVA: que te encuentren en Google, vean lo que ofreces y te contacten en un clic.">
 <meta name="theme-color" content="#DCE9F4">
 <link rel="canonical" href="https://campao.com.mx/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -14,8 +14,8 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://campao.com.mx/">
 <meta property="og:site_name" content="Campao Digital Studio">
-<meta property="og:title" content="Campao Digital Studio">
-<meta property="og:description" content="Sitios web para negocios locales: que te encuentren en Google, vean lo que ofreces y te contacten en un clic.">
+<meta property="og:title" content="Páginas web para negocios locales | Campao">
+<meta property="og:description" content="Hacemos la página web de tu negocio local desde $4,900 con IVA: que te encuentren en Google, vean lo que ofreces y te contacten en un clic.">
 <meta property="og:image" content="https://campao.com.mx/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -106,6 +106,11 @@ button.btn{border:0;font:inherit;cursor:pointer}
 .texto{margin-block:auto;padding-block:32px clamp(150px,17vw,240px)}
 .texto>*{max-width:min(48vw,680px)}
 .texto p{font-size:clamp(18px,1.5vw,21px);max-width:min(40vw,500px);margin:26px 0 34px}
+.texto p:has(+.oferta){margin-bottom:20px}
+.oferta{list-style:none;display:grid;gap:7px;margin-bottom:30px;font-weight:600}
+.oferta li{position:relative;padding-left:28px}
+.oferta li::before{content:"";position:absolute;left:0;top:.32em;width:16px;height:16px;border-radius:50%;background:#2456B8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.oferta a{text-decoration:underline;text-underline-offset:4px}
 .acc{display:flex;flex-wrap:wrap;gap:14px}
 
 .oscuro{background:var(--tinta);color:var(--papel)}
@@ -224,9 +229,17 @@ footer nav a{padding:10px 0}
  .buzon,.otras{width:100%;max-width:560px}
 }
 @media(max-width:760px){
- .nav div a:not(.btn){display:none}
+ .nav div a:not(.btn,.fijo){display:none}
+ .nav{gap:10px}
+ .nav div{gap:14px;font-size:16px}
+ .nav .btn{padding:0 18px}
+ .nav .marca{font-size:25px;gap:7px}
+ .nav .marca svg{width:31px;height:36px}
+ .px:nth-of-type(3){display:none}
+ .px:nth-of-type(1){bottom:27%!important}
+ .nav .marca svg{flex:none}
  .hero{min-height:0}
- .texto{padding-block:28px calc(74vw + 40px)}
+ .texto{padding-block:28px calc(74vw + 76px)}
  .texto>*,.texto p{max-width:none}
  .pollo{width:74vw;right:13vw;bottom:0}
  .fondo svg{width:150vw;right:-25vw;top:auto;bottom:-50vw;translate:none}
@@ -241,6 +254,8 @@ footer nav a{padding:10px 0}
  .otras b{width:5.2em}
  .otras li{gap:0;font-size:16px}
 }
+@media(max-width:380px){.nav .marca{font-size:22px;gap:6px}.nav .marca svg{width:26px;height:31px}.nav div{gap:12px;font-size:15px}.nav .btn{padding:0 15px}}
+@media(max-width:350px){.nav div .fijo{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -277,11 +292,12 @@ footer nav a{padding:10px 0}
 </div>
 <nav class="nav w" aria-label="Principal">
 <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#pollo"/></svg>campao</a>
-<div><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#paquetes">Paquetes</a><a href="#proceso">Proceso</a><a class="btn" href="#contacto">Hablemos</a></div>
+<div><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a class="fijo" href="#paquetes">Paquetes</a><a href="#proceso">Proceso</a><a class="btn" href="#contacto">Hablemos</a></div>
 </nav>
 <div class="texto w">
-<h1>Sitios web para negocios locales.</h1>
+<h1>Páginas web para negocios locales.</h1>
 <p>Hacemos la página de tu negocio para que te encuentren en Google, vean lo que ofreces y te contacten en un clic.</p>
+<ul class="oferta"><li><a href="#paquetes">Desde $4,900, IVA incluido</a></li><li>Paquete Esencial listo en una semana</li><li>El dominio queda a tu nombre</li></ul>
 <div class="acc"><a class="btn" href="#contacto">Cuéntanos de tu negocio</a><a class="btn b" href="#proyectos">Ver proyectos</a></div>
 </div>
 </header>
