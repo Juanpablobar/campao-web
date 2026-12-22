@@ -343,6 +343,16 @@ footer nav a{padding:10px 0}
   gc.dataset.goatcounter = 'https://campao.goatcounter.com/count';
   document.head.append(gc);
 
+  // Mapas de calor con Microsoft Clarity, sin cookies y solo en el sitio publicado
+  if (location.hostname === 'campao.com.mx') {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+    const mapa = document.createElement('script');
+    mapa.async = true;
+    mapa.src = 'https://www.clarity.ms/tag/zx77hz74zs';
+    document.head.append(mapa);
+  }
+
   // Copiar el correo, por si el equipo no tiene app de correo
   const copiar = document.getElementById('copiar'), txt = copiar.textContent;
   copiar.addEventListener('click', async () => {
