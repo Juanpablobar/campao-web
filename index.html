@@ -159,7 +159,11 @@ button.btn{border:0;font:inherit;cursor:pointer}
 
 /* TEMPORAL: espacios pendientes */
 .falta{background:#FFE08A;color:var(--tinta);border-radius:8px;padding:2px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.retrato>.falta.foto{background:#FFE08A;display:grid;place-items:center;padding:0 20px 26%;text-align:center;font-weight:600;font-size:20px;border-radius:50%}
+.elige{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:28px auto 0}
+.elige p{grid-column:1/-1;font-size:14px;text-align:center}
+.elige button{border:0;background:none;color:inherit;font:inherit;font-size:13px;padding:6px 0;cursor:pointer;border-radius:12px}
+.elige img{display:block;width:80%;height:auto;margin:0 auto 6px;border-radius:50%;outline:3px solid transparent;outline-offset:3px}
+.elige button[aria-pressed=true] img{outline-color:#FFE08A}
 
 /* Paquetes */
 .paquetes{background:var(--bruma)}
@@ -316,9 +320,13 @@ footer nav a{padding:10px 0}
 </ol></div></section>
 
 <section class="oscuro" id="quien"><div class="w persona">
+<div>
 <div class="retrato">
-<div class="falta foto">Pendiente: tu foto</div>
+<img id="retrato" src="img/opciones/1-plano.svg" width="860" height="860" alt="Caricatura de Juan Pablo Barrios, con lentes y sonriendo">
 <svg viewBox="0 0 200 218" aria-hidden="true"><path d="M14 132L44 120L70 144L100 120L130 144L156 120L186 132A86 86 0 0 1 14 132Z" fill="#FF5B3A"/><path d="M186 132C182 184 104 214 38 191.6A86 86 0 0 0 186 132Z" fill="#DB4526"/></svg>
+</div>
+<div class="elige" role="group" aria-label="Opciones de caricatura"><p class="falta">Solo en la vista previa: toca una opción para verla</p><button type="button" data-op="1-plano" aria-pressed="true"><img src="img/opciones/1-plano.svg" width="860" height="860" alt="">1. Ilustración</button><button type="button" data-op="2-historieta" aria-pressed="false"><img src="img/opciones/2-historieta.svg" width="860" height="860" alt="">2. Historieta</button><button type="button" data-op="3-cartel" aria-pressed="false"><img src="img/opciones/3-cartel.svg" width="860" height="860" alt="">3. Cartel</button><button type="button" data-op="4-pollito" aria-pressed="false"><img src="img/opciones/4-pollito.svg" width="860" height="860" alt="">4. Pollito</button></div>
+<script>/* TEMPORAL */document.querySelectorAll(".elige button").forEach((b,i,t)=>b.addEventListener("click",()=>{document.getElementById("retrato").src="img/opciones/"+b.dataset.op+".svg";t.forEach(x=>x.setAttribute("aria-pressed",x===b))}))</script>
 </div>
 <div><h2>Quién está detrás de Campao.</h2>
 <p class="nombre">Hola, soy Juan Pablo Barrios.</p>
