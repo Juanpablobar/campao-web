@@ -159,6 +159,21 @@ button.btn{border:0;font:inherit;cursor:pointer}
 .pasos svg{width:min(100%,210px);margin-bottom:22px;overflow:visible}
 .pasos p{color:var(--gris);margin-top:8px}
 
+/* Muestra gratis y negocios piloto */
+.gratis .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.gratis h2{font-size:clamp(36px,4.6vw,64px)}
+.gratis .texto-g>p{color:#C3CFDC;margin:22px 0 0;font-size:clamp(17px,1.5vw,20px);max-width:32em}
+.gratis ol{list-style:none;counter-reset:g;display:grid;gap:14px;margin:30px 0 34px}
+.gratis ol li{counter-increment:g;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center}
+.gratis ol li::before{content:counter(g);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#FF8A2B;color:var(--tinta);font-weight:700}
+.gratis .btn{background:var(--papel);color:var(--tinta)}
+.gratis .texto-g>.limite{font-size:15px;margin-top:16px}
+.piloto{background:var(--papel);color:var(--tinta);border-radius:24px;padding:clamp(26px,2.8vw,40px);display:grid;gap:14px;justify-items:start}
+.piloto .etiqueta{position:static}
+.piloto p{color:#43536A}
+.piloto b{color:var(--tinta)}
+.piloto .btn{background:none;color:var(--tinta);margin-top:8px}
+
 /* Paquetes */
 .paquetes{background:var(--bruma)}
 .paquetes .intro,.paquetes .nota{color:#43536A}
@@ -245,7 +260,7 @@ footer nav a{padding:10px 0}
  .fondo svg{width:150vw;right:-25vw;top:auto;bottom:-50vw;translate:none}
  .loma{height:33vw}
  .px:nth-of-type(2){right:83vw!important;bottom:27%!important}
- .serv,.planes{grid-template-columns:minmax(0,1fr)}
+ .serv,.planes,.gratis .w{grid-template-columns:minmax(0,1fr)}
  .planes{row-gap:28px}
  .obras{grid-auto-columns:64vw;gap:14px}
  .giros p{flex-basis:100%}
@@ -297,7 +312,7 @@ footer nav a{padding:10px 0}
 <div class="texto w">
 <h1>Páginas web para negocios locales.</h1>
 <p>Hacemos la página de tu negocio para que te encuentren en Google, vean lo que ofreces y te contacten en un clic.</p>
-<ul class="oferta"><li><a href="#paquetes" data-goatcounter-click="portada-precio" data-goatcounter-title="Portada: Desde $4,900">Desde $4,900, IVA incluido</a></li><li>Paquete Esencial listo en una semana</li><li>El dominio queda a tu nombre</li></ul>
+<ul class="oferta"><li><a href="#paquetes" data-goatcounter-click="portada-precio" data-goatcounter-title="Portada: Desde $4,900">Desde $4,900, IVA incluido</a></li><li>Paquete Esencial listo en una semana</li><li>El dominio queda a tu nombre</li><li><a href="#muestra-gratis" data-goatcounter-click="portada-muestra-gratis" data-goatcounter-title="Portada: Primera pantalla gratis">Ve tu primera pantalla gratis</a></li></ul>
 <div class="acc"><a class="btn" href="#contacto" data-goatcounter-click="portada-cuentanos" data-goatcounter-title="Portada: Cuéntanos de tu negocio">Cuéntanos de tu negocio</a><a class="btn b" href="#proyectos" data-goatcounter-click="portada-proyectos" data-goatcounter-title="Portada: Ver proyectos">Ver proyectos</a></div>
 </div>
 </header>
@@ -345,6 +360,18 @@ footer nav a{padding:10px 0}
 <li><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="62" ry="9" fill="#D3DFEA"/><use href="#pollo" x="8" y="-6" width="184" height="217"/></svg><h3>Lanzamos y acompañamos</h3><p>Lo publicamos con tu dominio y seguimos al pendiente para los cambios.</p></li>
 </ol></div></section>
 
+<section class="oscuro gratis" id="muestra-gratis"><div class="w">
+<div class="texto-g"><h2>Mira tu página antes de pagar.</h2>
+<p>Te hacemos gratis la primera pantalla, con el nombre, las fotos y los servicios de tu negocio.</p>
+<ol><li>Nos mandas tu logo, fotos y servicios por WhatsApp.</li><li>En 48 horas te enseñamos cómo se vería.</li><li>Si te gusta, seguimos con tu paquete. Si no, no pagas nada.</li></ol>
+<a class="btn" data-goatcounter-click="gratis-pedir" data-goatcounter-title="Muestra gratis: Quiero mi muestra" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20la%20muestra%20gratis%20de%20la%20primera%20pantalla%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero mi muestra gratis</a>
+<p class="limite">Una por negocio y hasta tres por semana. Las 48 horas cuentan desde que tenemos tus fotos y datos.</p></div>
+<div class="piloto"><span class="etiqueta">Solo tres negocios</span><h3>Buscamos nuestros primeros negocios piloto</h3>
+<p>Contratas tu paquete al precio normal y te incluimos <b>tres meses de Mantenimiento, con valor de $2,370</b>.</p>
+<p>A cambio, nos dejas mostrar tu página como ejemplo de nuestro trabajo.</p>
+<a class="btn b" data-goatcounter-click="piloto-pedir" data-goatcounter-title="Piloto: Quiero ser piloto" href="https://wa.me/522841241113?text=Hola%2C%20me%20interesa%20ser%20uno%20de%20los%20tres%20negocios%20piloto." target="_blank" rel="noopener">Quiero ser piloto</a></div>
+</div></section>
+
 <section class="paquetes" id="paquetes"><div class="w">
 <h2>Paquetes.</h2>
 <p class="intro">Precios claros desde el inicio. Si tu negocio necesita algo distinto, te hacemos una cotización.</p>
@@ -359,6 +386,7 @@ footer nav a{padding:10px 0}
 <section class="preguntas" id="preguntas"><div class="w">
 <h2>Preguntas frecuentes.</h2>
 <div class="faq">
+<details><summary data-goatcounter-click="pregunta-muestra" data-goatcounter-title="Pregunta: ¿Qué incluye la muestra gratis?">¿Qué incluye la muestra gratis?</summary><p>El diseño de la primera pantalla de tu página, en celular y computadora, con tu nombre, fotos y servicios. No incluye dominio ni publicación. Si contratas, seguimos a partir de ella.</p></details>
 <details><summary data-goatcounter-click="pregunta-tiempo" data-goatcounter-title="Pregunta: ¿Cuánto tarda en estar listo mi sitio?">¿Cuánto tarda en estar listo mi sitio?</summary><p>El paquete Esencial queda en una semana y el Negocio en dos o tres, contadas desde que recibimos tus fotos y textos.</p></details>
 <details><summary data-goatcounter-click="pregunta-empezar" data-goatcounter-title="Pregunta: ¿Qué necesito para empezar?">¿Qué necesito para empezar?</summary><p>Tu logo, algunas fotos, tus servicios o productos, horarios y ubicación. Si te falta algo, te ayudamos a armarlo.</p></details>
 <details><summary data-goatcounter-click="pregunta-dominio" data-goatcounter-title="Pregunta: ¿El dominio queda a mi nombre?">¿El dominio queda a mi nombre?</summary><p>Sí. Lo registramos a nombre de tu negocio y es tuyo aunque dejes de trabajar con nosotros.</p></details>
