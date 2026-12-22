@@ -20,5 +20,5 @@
   // El botón flotante se oculta donde ya hay otro botón de WhatsApp
   const chat = document.getElementById('chat'), aVista = new Set();
   const vigia = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? aVista.add(e.target) : aVista.delete(e.target)); chat.classList.toggle('oculto', aVista.size > 0); });
-  document.querySelectorAll('.portada .acc, #contacto, footer').forEach(e => vigia.observe(e));
+  document.querySelectorAll('.portada .acc, #forma, #contacto, footer').forEach(e => vigia.observe(e));
 }

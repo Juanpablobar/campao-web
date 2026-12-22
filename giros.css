@@ -1,6 +1,7 @@
 /* Estilos de las páginas por giro (sitios-web-para-*.html) */
 :root{--hielo:#DCE9F4;--azul:#3E74E0;--profundo:#2456B8;--bruma:#CFE2EF;--tinta:#0F1C2E;--papel:#F7FAFC;--gris:#55657A;--px:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--papel);color:var(--tinta);font:500 17px/1.55 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
