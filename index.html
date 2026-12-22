@@ -160,19 +160,33 @@ button.btn{border:0;font:inherit;cursor:pointer}
 .pasos p{color:var(--gris);margin-top:8px}
 
 /* Muestra gratis y negocios piloto */
-.gratis .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
-.gratis h2{font-size:clamp(36px,4.6vw,64px)}
-.gratis .texto-g>p{color:#C3CFDC;margin:22px 0 0;font-size:clamp(17px,1.5vw,20px);max-width:32em}
-.gratis ol{list-style:none;counter-reset:g;display:grid;gap:14px;margin:30px 0 34px}
-.gratis ol li{counter-increment:g;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center}
-.gratis ol li::before{content:counter(g);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#FF8A2B;color:var(--tinta);font-weight:700}
-.gratis .btn{background:var(--papel);color:var(--tinta)}
-.gratis .texto-g>.limite{font-size:15px;margin-top:16px}
-.piloto{background:var(--papel);color:var(--tinta);border-radius:24px;padding:clamp(26px,2.8vw,40px);display:grid;gap:14px;justify-items:start}
-.piloto .etiqueta{position:static}
-.piloto p{color:#43536A}
-.piloto b{color:var(--tinta)}
-.piloto .btn{background:none;color:var(--tinta);margin-top:8px}
+.gratis .prueba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,5vw,80px);align-items:center}
+.gratis h2{font-size:clamp(38px,5vw,72px)}
+.gratis .texto-g p{color:#C3CFDC;margin:22px 0 0;font-size:clamp(17px,1.5vw,20px);max-width:31em}
+.gratis .texto-g .sin{color:var(--papel);font-weight:600;margin-bottom:30px}
+.gratis .texto-g .limite{font-size:15px;margin-top:16px}
+.gratis .prueba .btn{background:#FF8A2B;color:var(--tinta)}
+.gratis figure{margin:0;position:relative;padding:0 0 9% 0}
+.gratis figure img{display:block;height:auto}
+.gratis .pc{width:94%;border-radius:14px}
+.gratis .cel{position:absolute;right:0;bottom:44px;width:25%;border-radius:16px;border:5px solid var(--tinta)}
+.gratis figcaption{color:#C3CFDC;font-size:15px;margin-top:14px;max-width:68%}
+.piloto{background:var(--papel);color:var(--tinta);border-radius:28px;padding:clamp(28px,4vw,60px);margin-top:clamp(56px,7vw,100px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.piloto .etiqueta{position:static;display:inline-block;margin-bottom:18px}
+.piloto h3{font-size:clamp(28px,3.1vw,44px);line-height:1.08;letter-spacing:-.03em}
+.piloto p{color:#43536A;margin:18px 0 0;max-width:30em}
+.piloto dl{margin:0}
+.piloto dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #C9D6E2}
+.piloto dd,.piloto .total dt{flex:none}
+.piloto dd{margin:0;font-weight:600;white-space:nowrap}
+.piloto .total{border:0;align-items:baseline;padding:20px 0 0;font-weight:600}
+.piloto .total dd{font-size:clamp(32px,3.6vw,50px);letter-spacing:-.03em;line-height:1}
+.piloto .total s{font-size:.5em;font-weight:500;color:var(--gris);letter-spacing:0;margin-right:10px}
+.piloto .btn{margin-top:26px}
+.promesa{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;align-items:center;margin-top:clamp(36px,4vw,56px)}
+.promesa svg{width:56px;height:56px}
+.promesa h3{font-size:clamp(22px,2vw,28px)}
+.promesa p{color:#C3CFDC;margin:6px 0 0;max-width:46em}
 
 /* Paquetes */
 .paquetes{background:var(--bruma)}
@@ -260,7 +274,7 @@ footer nav a{padding:10px 0}
  .fondo svg{width:150vw;right:-25vw;top:auto;bottom:-50vw;translate:none}
  .loma{height:33vw}
  .px:nth-of-type(2){right:83vw!important;bottom:27%!important}
- .serv,.planes,.gratis .w{grid-template-columns:minmax(0,1fr)}
+ .serv,.planes,.gratis .prueba,.piloto{grid-template-columns:minmax(0,1fr)}
  .planes{row-gap:28px}
  .obras{grid-auto-columns:64vw;gap:14px}
  .giros p{flex-basis:100%}
@@ -312,7 +326,7 @@ footer nav a{padding:10px 0}
 <div class="texto w">
 <h1>Páginas web para negocios locales.</h1>
 <p>Hacemos la página de tu negocio para que te encuentren en Google, vean lo que ofreces y te contacten en un clic.</p>
-<ul class="oferta"><li><a href="#paquetes" data-goatcounter-click="portada-precio" data-goatcounter-title="Portada: Desde $4,900">Desde $4,900, IVA incluido</a></li><li>Paquete Esencial listo en una semana</li><li>El dominio queda a tu nombre</li><li><a href="#muestra-gratis" data-goatcounter-click="portada-muestra-gratis" data-goatcounter-title="Portada: Primera pantalla gratis">Ve tu primera pantalla gratis</a></li></ul>
+<ul class="oferta"><li><a href="#paquetes" data-goatcounter-click="portada-precio" data-goatcounter-title="Portada: Desde $4,900">Desde $4,900, IVA incluido</a></li><li>Paquete Esencial listo en una semana</li><li>El dominio queda a tu nombre</li><li><a href="#muestra-gratis" data-goatcounter-click="portada-muestra-gratis" data-goatcounter-title="Portada: Primera pantalla gratis">Tu primera pantalla, gratis en 48 horas</a></li></ul>
 <div class="acc"><a class="btn" href="#contacto" data-goatcounter-click="portada-cuentanos" data-goatcounter-title="Portada: Cuéntanos de tu negocio">Cuéntanos de tu negocio</a><a class="btn b" href="#proyectos" data-goatcounter-click="portada-proyectos" data-goatcounter-title="Portada: Ver proyectos">Ver proyectos</a></div>
 </div>
 </header>
@@ -361,15 +375,18 @@ footer nav a{padding:10px 0}
 </ol></div></section>
 
 <section class="oscuro gratis" id="muestra-gratis"><div class="w">
-<div class="texto-g"><h2>Mira tu página antes de pagar.</h2>
-<p>Te hacemos gratis la primera pantalla, con el nombre, las fotos y los servicios de tu negocio.</p>
-<ol><li>Nos mandas tu logo, fotos y servicios por WhatsApp.</li><li>En 48 horas te enseñamos cómo se vería.</li><li>Si te gusta, seguimos con tu paquete. Si no, no pagas nada.</li></ol>
-<a class="btn" data-goatcounter-click="gratis-pedir" data-goatcounter-title="Muestra gratis: Quiero mi muestra" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20la%20muestra%20gratis%20de%20la%20primera%20pantalla%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero mi muestra gratis</a>
+<div class="prueba"><div class="texto-g"><h2>Primero ves tu página. Luego decides.</h2>
+<p>Mándanos tu logo y tus fotos por WhatsApp. En 48 horas te enseñamos la primera pantalla de tu página, con tu nombre y tus servicios.</p>
+<p class="sin">Gratis, sin anticipo y sin compromiso.</p>
+<a class="btn" data-goatcounter-click="gratis-pedir" data-goatcounter-title="Muestra gratis: Quiero mi muestra" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20la%20muestra%20gratis%20de%20la%20primera%20pantalla%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero ver la mía gratis</a>
 <p class="limite">Una por negocio y hasta tres por semana. Las 48 horas cuentan desde que tenemos tus fotos y datos.</p></div>
-<div class="piloto"><span class="etiqueta">Solo tres negocios</span><h3>Buscamos nuestros primeros negocios piloto</h3>
-<p>Contratas tu paquete al precio normal y te incluimos <b>tres meses de Mantenimiento, con valor de $2,370</b>.</p>
-<p>A cambio, nos dejas mostrar tu página como ejemplo de nuestro trabajo.</p>
-<a class="btn b" data-goatcounter-click="piloto-pedir" data-goatcounter-title="Piloto: Quiero ser piloto" href="https://wa.me/522841241113?text=Hola%2C%20me%20interesa%20ser%20uno%20de%20los%20tres%20negocios%20piloto." target="_blank" rel="noopener">Quiero ser piloto</a></div>
+<figure><img class="pc" src="img/giros/la-chueca-escritorio.webp" width="1280" height="800" loading="lazy" alt="Primera pantalla del sitio de una pizzería en computadora"><img class="cel" src="img/giros/la-chueca-celular.webp" width="624" height="928" loading="lazy" alt="La misma pantalla en celular"><figcaption>Una de nuestras muestras, hecha para una pizzería ficticia.</figcaption></figure></div>
+<div class="piloto"><div><span class="etiqueta">Solo tres negocios</span><h3>Tres meses de Mantenimiento gratis para los primeros tres.</h3>
+<p>Buscamos nuestros primeros negocios piloto. Pagas el precio normal de tu paquete y recibes todo esto.</p>
+<p>A cambio, nos dejas mostrar tu página como ejemplo de nuestro trabajo.</p></div>
+<div><dl><div><dt>Paquete Esencial</dt><dd>desde $4,900</dd></div><div><dt>Tres meses de Mantenimiento</dt><dd>$2,370</dd></div><div><dt>Perfil de Google Maps configurado</dt><dd>Incluido</dd></div><div><dt>Código QR de tu página, listo para imprimir</dt><dd>Incluido</dd></div><div class="total"><dt>Pagas desde</dt><dd><s><span class="sr">Valor normal: </span>$7,270</s>$4,900</dd></div></dl>
+<a class="btn" data-goatcounter-click="piloto-pedir" data-goatcounter-title="Piloto: Quiero ser piloto" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20uno%20de%20los%20tres%20lugares%20para%20negocios%20piloto." target="_blank" rel="noopener">Quiero mi lugar</a></div></div>
+<div class="promesa"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3L50 11V27C50 40 41 49 28 53C15 49 6 40 6 27V11Z" fill="#FF8A2B"/><path d="M17 28L25 36L40 20" fill="none" stroke="#0F1C2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Si no te convence, te devolvemos tu anticipo.</h3><p>Vale para cualquier paquete. Nos lo dices al ver tu página terminada, antes de publicarla, y te regresamos el 50% que pagaste.</p></div></div>
 </div></section>
 
 <section class="paquetes" id="paquetes"><div class="w">
@@ -394,7 +411,7 @@ footer nav a{padding:10px 0}
 <details><summary data-goatcounter-click="pregunta-renovacion" data-goatcounter-title="Pregunta: ¿Cuánto cuesta renovar desde el segundo año?">¿Cuánto cuesta renovar desde el segundo año?</summary><p>$1,990 al año con IVA incluido, por tu dominio .com.mx y el hospedaje. Si tienes mantenimiento, la renovación ya está incluida.</p></details>
 <details><summary data-goatcounter-click="pregunta-rondas" data-goatcounter-title="Pregunta: ¿Cuántos cambios puedo pedir antes de publicar?">¿Cuántos cambios puedo pedir antes de publicar?</summary><p>Dos rondas, en los dos paquetes. En cada una revisas tu sitio, nos mandas todos tus comentarios juntos y los aplicamos. Si necesitas otra ronda, te decimos el costo antes de hacerla.</p></details>
 <details><summary data-goatcounter-click="pregunta-cambios" data-goatcounter-title="Pregunta: ¿Cómo pido cambios después de publicar?">¿Cómo pido cambios después de publicar?</summary><p>Por <a data-goatcounter-click="whatsapp-preguntas" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20un%20cambio%20en%20mi%20sitio." target="_blank" rel="noopener">WhatsApp</a> o <a data-goatcounter-click="correo-preguntas" href="mailto:hola@campao.com.mx?subject=Quiero%20un%20cambio%20en%20mi%20sitio">correo</a>. Con mantenimiento tienes hasta tres cambios al mes; sin él, cotizamos cada cambio.</p></details>
-<details><summary data-goatcounter-click="pregunta-pago" data-goatcounter-title="Pregunta: ¿Cómo se paga?">¿Cómo se paga?</summary><p>50% para empezar y 50% cuando tu sitio está listo, antes de publicarlo. Aceptamos transferencia.</p></details>
+<details><summary data-goatcounter-click="pregunta-pago" data-goatcounter-title="Pregunta: ¿Cómo se paga?">¿Cómo se paga?</summary><p>50% para empezar y 50% cuando tu sitio está listo, antes de publicarlo. Aceptamos transferencia. Si al ver tu página terminada no te convence, te devolvemos el anticipo.</p></details>
 <details><summary data-goatcounter-click="pregunta-factura" data-goatcounter-title="Pregunta: ¿Entregan factura?">¿Entregan factura?</summary><p>Sí, y los precios ya incluyen IVA. Solo necesitamos los datos de tu constancia de situación fiscal.</p></details>
 </div></div></section>
 
