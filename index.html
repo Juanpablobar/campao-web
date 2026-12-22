@@ -164,6 +164,7 @@ button.btn{border:0;font:inherit;cursor:pointer}
 .precio{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:4px}
 .precio b{font-size:clamp(38px,3.6vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1}
 .precio small,.precio span{font-size:15px;color:var(--gris)}
+.precio .iva{flex-basis:100%}
 .destacado .precio small,.destacado .precio span{color:#C3CFDC}
 .planes ul{list-style:none;display:grid;gap:10px;margin:8px 0 10px;color:var(--gris);font-size:16px}
 .planes ul li{position:relative;padding-left:28px}
@@ -185,14 +186,28 @@ button.btn{border:0;font:inherit;cursor:pointer}
 .chat:focus-visible{outline-color:var(--tinta);border-radius:50%}
 .chat svg{width:30px;height:30px}
 .chat.oculto{opacity:0;visibility:hidden}
-.fin{position:relative;overflow:clip;background:var(--profundo);color:var(--papel);padding-block:clamp(88px,11vw,170px)}
-.fin h2{font-size:clamp(46px,7.4vw,108px);max-width:9.5em}
-.fin .acc{margin-top:36px;max-width:54vw}
-.fin .btn{background:var(--papel);color:var(--tinta)}
-.fin .btn.b{background:none;color:var(--papel);box-shadow:inset 0 0 0 2px var(--papel)}
-.fin>svg{color:var(--tinta)}
-.fin .w{position:relative;z-index:2}
-.fin svg{position:absolute;right:4vw;bottom:-9vw;width:min(34vw,470px)}
+.fin{background:var(--profundo);color:var(--papel)}
+.fin .w{display:grid;grid-template:"invita buzon" auto "otras buzon" 1fr/minmax(0,1fr) minmax(0,500px);gap:clamp(32px,4vw,56px) clamp(40px,7vw,110px)}
+.invita{grid-area:invita}
+.invita p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);max-width:26em}
+.buzon{grid-area:buzon;position:relative;padding-top:92px}
+.buzon svg{position:absolute;top:0;right:32px;width:132px;color:var(--tinta)}
+.otras{grid-area:otras;align-self:end}
+.otras h3{font-size:18px}
+.otras ul{list-style:none;margin-top:10px}
+.otras li{display:flex;align-items:center;gap:12px;border-top:1px solid #F7FAFC4D}
+.otras li a{flex:1;padding:14px 0}
+.otras li a:hover{text-decoration:underline;text-underline-offset:4px}
+.otras b{display:inline-block;width:6em;font-weight:700}
+.otras button{min-height:44px;padding:0 0 0 12px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.forma{position:relative;display:grid;gap:18px;padding:clamp(24px,2.8vw,36px);border-radius:24px;background:var(--papel);color:var(--tinta)}
+.forma label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.forma input{width:100%;min-height:52px;padding:0 16px;border:2px solid #7A899C;border-radius:14px;background:#fff;color:var(--tinta);font:inherit;font-size:17px;font-weight:500}
+.forma input::placeholder{color:var(--gris);opacity:1}
+.forma input:focus-visible{outline-color:var(--azul);outline-offset:1px;border-radius:14px}
+.fin .forma .btn{background:var(--tinta);color:var(--papel)}
+.forma p{color:var(--gris);font-size:14px}
+.forma p a{color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
 footer{padding-block:48px}
 footer .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;font-size:15px}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 28px}
@@ -200,6 +215,12 @@ footer nav a{padding:10px 0}
 .legal{flex-basis:100%;max-width:none;color:#C3CFDC;font-size:14px}
 .legal a{color:var(--papel);text-decoration:underline;text-underline-offset:3px}
 
+@media(max-width:1000px){
+ .fin .w{grid-template:"invita" "buzon" "otras"/minmax(0,1fr);gap:28px}
+ .buzon{padding-top:70px;margin-top:-12px}
+ .buzon svg{width:100px;right:24px}
+ .buzon,.otras{width:100%;max-width:560px}
+}
 @media(max-width:760px){
  .nav div a:not(.btn){display:none}
  .hero{min-height:0}
@@ -215,9 +236,8 @@ footer nav a{padding:10px 0}
  .giros p{flex-basis:100%}
  .flechas{display:none}
  .pasos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
- .fin{padding-bottom:76vw}
- .fin .acc{max-width:none}
- .fin svg{width:64vw;right:18vw;bottom:-10vw}
+ .otras b{width:5.2em}
+ .otras li{gap:0;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -311,11 +331,11 @@ footer nav a{padding:10px 0}
 <h2>Paquetes.</h2>
 <p class="intro">Precios claros desde el inicio. Si tu negocio necesita algo distinto, te hacemos una cotización.</p>
 <ul class="planes">
-<li><h3>Esencial</h3><p class="desc">Una página clara para que te encuentren y te escriban.</p><p class="precio"><small>desde</small> <b>$4,900</b> <span>pago único</span></p><ul><li>Sitio de una página adaptado al celular</li><li>Tus servicios, horarios y ubicación</li><li>Botón de WhatsApp y mapa</li><li>Dominio .com.mx y hospedaje del primer año</li><li>Listo en una semana</li></ul><a class="btn b" href="mailto:hola@campao.com.mx?subject=Me%20interesa%20el%20paquete%20Esencial" data-goatcounter-click="lo-quiero-esencial" data-goatcounter-title="Lo quiero: Esencial">Lo quiero</a></li>
-<li class="destacado"><span class="etiqueta">Recomendado</span><h3>Negocio</h3><p class="desc">Para mostrar todo lo que vendes y aparecer en tu zona.</p><p class="precio"><small>desde</small> <b>$8,900</b> <span>pago único</span></p><ul><li>Todo lo del paquete Esencial</li><li>Hasta cinco secciones: menú, catálogo, galería…</li><li>Perfil de Google Maps configurado</li><li>Formulario de contacto</li><li>Listo en dos o tres semanas</li></ul><a class="btn" href="mailto:hola@campao.com.mx?subject=Me%20interesa%20el%20paquete%20Negocio" data-goatcounter-click="lo-quiero-negocio" data-goatcounter-title="Lo quiero: Negocio">Lo quiero</a></li>
-<li><h3>Mantenimiento</h3><p class="desc">Nosotros nos encargamos y tú solo pides cambios.</p><p class="precio"><b>$790</b> <span>al mes</span></p><ul><li>Hasta tres cambios al mes</li><li>Renovación de dominio y hospedaje</li><li>Revisión de que todo funcione</li><li>Atención por WhatsApp o correo</li><li>Cancelas cuando quieras</li></ul><a class="btn b" href="mailto:hola@campao.com.mx?subject=Me%20interesa%20el%20paquete%20Mantenimiento" data-goatcounter-click="lo-quiero-mantenimiento" data-goatcounter-title="Lo quiero: Mantenimiento">Lo quiero</a></li>
+<li><h3>Esencial</h3><p class="desc">Una página clara para que te encuentren y te escriban.</p><p class="precio"><small>desde</small> <b>$4,900</b> <span>pago único</span><span class="iva">IVA incluido</span></p><ul><li>Sitio de una página adaptado al celular</li><li>Tus servicios, horarios y ubicación</li><li>Botón de WhatsApp y mapa</li><li>Dominio .com.mx y hospedaje del primer año</li><li>Listo en una semana</li></ul><a class="btn b" href="https://wa.me/522841241113?text=Hola%2C%20me%20interesa%20el%20paquete%20Esencial." target="_blank" rel="noopener" data-goatcounter-click="lo-quiero-esencial" data-goatcounter-title="Lo quiero: Esencial">Lo quiero<span class="sr">: paquete Esencial, por WhatsApp</span></a></li>
+<li class="destacado"><span class="etiqueta">Recomendado</span><h3>Negocio</h3><p class="desc">Para mostrar todo lo que vendes y aparecer en tu zona.</p><p class="precio"><small>desde</small> <b>$8,900</b> <span>pago único</span><span class="iva">IVA incluido</span></p><ul><li>Todo lo del paquete Esencial</li><li>Hasta cinco secciones: menú, catálogo, galería…</li><li>Perfil de Google Maps configurado</li><li>Formulario de contacto</li><li>Listo en dos o tres semanas</li></ul><a class="btn" href="https://wa.me/522841241113?text=Hola%2C%20me%20interesa%20el%20paquete%20Negocio." target="_blank" rel="noopener" data-goatcounter-click="lo-quiero-negocio" data-goatcounter-title="Lo quiero: Negocio">Lo quiero<span class="sr">: paquete Negocio, por WhatsApp</span></a></li>
+<li><h3>Mantenimiento</h3><p class="desc">Nosotros nos encargamos y tú solo pides cambios.</p><p class="precio"><b>$790</b> <span>al mes</span><span class="iva">IVA incluido</span></p><ul><li>Hasta tres cambios al mes</li><li>Renovación de dominio y hospedaje</li><li>Revisión de que todo funcione</li><li>Atención por WhatsApp o correo</li><li>Cancelas cuando quieras</li></ul><a class="btn b" href="https://wa.me/522841241113?text=Hola%2C%20me%20interesa%20el%20paquete%20Mantenimiento." target="_blank" rel="noopener" data-goatcounter-click="lo-quiero-mantenimiento" data-goatcounter-title="Lo quiero: Mantenimiento">Lo quiero<span class="sr">: paquete Mantenimiento, por WhatsApp</span></a></li>
 </ul>
-<p class="nota">Precios en pesos mexicanos.</p>
+<p class="nota">Precios en pesos mexicanos, con IVA incluido. “Lo quiero” abre WhatsApp con tu mensaje ya escrito.</p>
 </div></section>
 
 <section class="preguntas" id="preguntas"><div class="w">
@@ -329,9 +349,24 @@ footer nav a{padding:10px 0}
 <details><summary>¿Cómo se paga?</summary><p>50% para empezar y 50% cuando tu sitio está listo, antes de publicarlo. Aceptamos transferencia.</p></details>
 </div></div></section>
 
-<section class="fin" id="contacto">
-<div class="w"><h2>¿Tienes un negocio? Hablemos.</h2><div class="acc"><a class="btn" data-goatcounter-click="whatsapp-contacto" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20un%20sitio%20para%20mi%20negocio." target="_blank" rel="noopener">Escríbenos por WhatsApp</a><a class="btn b" data-goatcounter-click="correo-contacto" href="mailto:hola@campao.com.mx?subject=Quiero%20un%20sitio%20para%20mi%20negocio">Escríbenos por correo</a><a class="btn b" data-goatcounter-click="llamar-contacto" href="tel:+522841241113">Llámanos</a><button class="btn b" type="button" id="copiar" data-goatcounter-click="copiar-correo">Copiar hola@campao.com.mx</button></div></div>
+<section class="fin" id="contacto"><div class="w">
+<div class="invita"><h2>¿Tienes un negocio? Hablemos.</h2><p>Déjanos dos datos y seguimos la plática por WhatsApp.</p></div>
+<div class="buzon">
 <svg viewBox="0 -20 200 236" aria-hidden="true"><use href="#pollo" y="-20" width="200" height="236"/></svg>
+<form class="forma" id="forma" action="https://wa.me/522841241113" target="_blank" data-clarity-mask="true">
+<h3>Cuéntanos de tu negocio</h3>
+<label>Tu nombre<input id="f-nombre" type="text" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label>
+<label>Giro de tu negocio<input id="f-giro" type="text" placeholder="Florería, consultorio, taller…" maxlength="80" pattern=".*\S.*" required></label>
+<label>Teléfono (opcional)<input id="f-tel" type="tel" placeholder="Si prefieres una llamada" autocomplete="tel" maxlength="20" pattern="[\d+\(\)\s\-]{10,}" title="Escribe tu número a 10 dígitos"></label>
+<button class="btn" type="submit">Enviar por WhatsApp</button>
+<p>Se abre WhatsApp con tu mensaje listo. Este sitio no guarda lo que escribes. <a href="/aviso-de-privacidad.html">Aviso de privacidad</a></p>
+</form></div>
+<div class="otras"><h3>¿Prefieres otra vía?</h3><ul>
+<li><a data-goatcounter-click="whatsapp-contacto" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20un%20sitio%20para%20mi%20negocio." target="_blank" rel="noopener"><b>WhatsApp</b> Chat directo</a></li>
+<li><a data-goatcounter-click="llamar-contacto" href="tel:+522841241113"><b>Llamada</b> +52 284 124 1113</a></li>
+<li><a data-goatcounter-click="correo-contacto" href="mailto:hola@campao.com.mx?subject=Quiero%20un%20sitio%20para%20mi%20negocio"><b>Correo</b> hola@campao.com.mx</a><button type="button" id="copiar" data-goatcounter-click="copiar-correo" aria-label="Copiar el correo hola@campao.com.mx">Copiar</button></li>
+</ul></div>
+</div>
 </section>
 </main>
 
@@ -372,14 +407,26 @@ footer nav a{padding:10px 0}
     const c = 'hola@campao.com.mx';
     try { await navigator.clipboard.writeText(c); }
     catch { const t = Object.assign(document.createElement('textarea'), { value: c }); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
-    copiar.textContent = '¡Correo copiado!';
+    copiar.textContent = '¡Copiado!';
     setTimeout(() => copiar.textContent = txt, 2200);
+  });
+
+  // Formulario: arma el mensaje y abre WhatsApp. No envía ni guarda los datos en ningún otro lado
+  const forma = document.getElementById('forma');
+  forma.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim(), tel = v('f-tel');
+    const msj = `Hola, soy ${v('f-nombre')}. Quiero un sitio para mi negocio.\nGiro: ${v('f-giro')}` + (tel ? `\nMe pueden llamar al ${tel}` : '');
+    window.goatcounter?.count?.({ path: 'formulario-whatsapp', title: 'Formulario: enviar por WhatsApp', event: true });
+    const url = forma.action + '?text=' + encodeURIComponent(msj), w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url;
   });
 
   // El botón flotante se oculta donde ya hay otro botón de WhatsApp
   const chat = document.getElementById('chat'), aVista = new Set();
   const vigia = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? aVista.add(e.target) : aVista.delete(e.target)); chat.classList.toggle('oculto', aVista.size > 0); });
   vigia.observe(document.getElementById('contacto')); vigia.observe(document.querySelector('footer'));
+  document.querySelectorAll('.planes .btn').forEach(b => vigia.observe(b));
 
   // Carrusel de proyectos
   const obras = document.getElementById('obras'), ant = document.getElementById('ant'), sig = document.getElementById('sig');
