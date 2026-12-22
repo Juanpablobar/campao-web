@@ -10,6 +10,8 @@ Dinos cuál te tocó y qué carta falta. Las mejores ideas entran a la próxima 
 
 Etiqueta al primo.
 
+Campao. Saca tu negocio del cascarón.
+
 #Loteria #NegociosLocales #HumorMexicano #PymesMexico
 
 **Agregar en Facebook y LinkedIn:** ¿Tu primo sigue diciendo «ya mero»? https://campao.com.mx/?utm_source=facebook (en LinkedIn cambia `facebook` por `linkedin`)
@@ -24,6 +26,8 @@ Si tienes un negocio, pon en Google tu horario del 24, 25, 31 y 1: Editar perfil
 
 ¿Cuánto es lo más que has esperado un «ahorita»?
 
+Campao. Saca tu negocio del cascarón.
+
 #Navidad #AhoritaVuelvo #NegociosLocales #HumorMexicano
 
 **Agregar en Facebook y LinkedIn:** Felices fiestas de parte del pollito: https://campao.com.mx/?utm_source=facebook (en LinkedIn cambia `facebook` por `linkedin`)
@@ -36,6 +40,8 @@ La Chueca es un negocio ficticio que diseñamos como muestra. Ninguna pizza le s
 
 ¿Qué negocio inventamos ahora?
 
+Campao. Saca tu negocio del cascarón.
+
 #Pizzerias #Restaurantes #PaginasWeb #NegociosLocales
 
 **Agregar en Facebook y LinkedIn:** Pruébala: https://campao.com.mx/sitios-web-para-restaurantes.html?utm_source=facebook (en LinkedIn cambia `facebook` por `linkedin`)
@@ -47,6 +53,8 @@ Presentamos la página web de papel.
 No necesita internet, no gasta datos y carga en cuanto volteas a verla. Si quieres hacer clic, arrancas el papelito.
 
 Desliza antes de mandarnos tu pedido.
+
+Campao. Saca tu negocio del cascarón.
 
 #DiaDeLosInocentes #InocentePalomita #NegociosLocales
 
@@ -65,6 +73,8 @@ Apartas con $__ hasta el __.
 ¿Cuál te guardo y a qué nombre?
 
 Pásaselo a tu panadería de confianza antes del 6 de enero.
+
+Campao. Saca tu negocio del cascarón.
 
 #RoscaDeReyes #Panaderias #DiaDeReyes #NegociosLocales
 
