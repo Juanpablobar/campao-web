@@ -192,6 +192,8 @@ footer{padding-block:48px}
 footer .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;font-size:15px}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 28px}
 footer nav a{padding:10px 0}
+.legal{flex-basis:100%;max-width:none;color:#C3CFDC;font-size:14px}
+.legal a{color:var(--papel);text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:760px){
  .nav div a:not(.btn){display:none}
@@ -330,6 +332,7 @@ footer nav a{padding:10px 0}
 <nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#paquetes">Paquetes</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
 <nav aria-label="Redes sociales"><a href="https://www.instagram.com/campao.studio/">Instagram</a><a href="https://www.facebook.com/campao.studio">Facebook</a><a href="https://www.linkedin.com/company/campao-studio">LinkedIn</a></nav>
 <span>© 2026 Campao Digital Studio · <a data-goatcounter-click="whatsapp-pie" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20un%20sitio%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp</a> · <a data-goatcounter-click="llamar-pie" href="tel:+522841241113" style="white-space:nowrap">Tel. +52 284 124 1113</a> · <a data-goatcounter-click="correo-pie" href="mailto:hola@campao.com.mx">hola@campao.com.mx</a></span>
+<p class="legal">Usamos Microsoft Clarity y GoatCounter para ver cómo se usa este sitio y mejorarlo, sin cookies. Al usarlo, aceptas que nosotros y Microsoft recopilemos y usemos esos datos. Puedes apagarlo en nuestro <a href="/aviso-de-privacidad.html">aviso de privacidad</a>.</p>
 </div></footer>
 
 <a class="chat" id="chat" data-goatcounter-click="whatsapp-flotante" href="https://wa.me/522841241113?text=Hola%2C%20quiero%20un%20sitio%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg></a>
@@ -344,7 +347,9 @@ footer nav a{padding:10px 0}
   document.head.append(gc);
 
   // Mapas de calor con Microsoft Clarity, sin cookies y solo en el sitio publicado
-  if (location.hostname === 'campao.com.mx') {
+  let medir = true;
+  try { medir = localStorage.getItem('sin-medicion') !== 't'; } catch {}
+  if (medir && location.hostname === 'campao.com.mx') {
     window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
     window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
     const mapa = document.createElement('script');
