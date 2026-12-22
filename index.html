@@ -298,16 +298,12 @@ footer nav a{padding:10px 0}
 
 <script>
 {
-  // Visitas y clics en "Lo quiero", con GoatCounter y sin cookies.
-  // Escribe aquí el código de la cuenta (lo que va antes de .goatcounter.com). Vacío, no mide nada.
-  const cuenta = '';
-  if (cuenta) {
-    const gc = document.createElement('script');
-    gc.async = true;
-    gc.src = 'https://gc.zgo.at/count.js';
-    gc.dataset.goatcounter = `https://${cuenta}.goatcounter.com/count`;
-    document.head.append(gc);
-  }
+  // Visitas y clics en "Lo quiero", con GoatCounter y sin cookies: https://campao.goatcounter.com
+  const gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.dataset.goatcounter = 'https://campao.goatcounter.com/count';
+  document.head.append(gc);
 
   // Copiar el correo, por si el equipo no tiene app de correo
   const copiar = document.getElementById('copiar'), txt = copiar.textContent;
