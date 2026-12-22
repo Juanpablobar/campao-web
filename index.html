@@ -143,6 +143,10 @@ button.btn{border:0;font:inherit;cursor:pointer}
 .dato p:not(.giro){color:var(--gris)}
 .ver{margin-top:auto;padding-top:6px;font-weight:600}
 .obras a:hover .ver{text-decoration:underline;text-underline-offset:4px}
+.giros{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.giros p{font-weight:600;margin-right:8px}
+.giros a{display:inline-flex;align-items:center;min-height:46px;padding:6px 20px;border-radius:23px;box-shadow:inset 0 0 0 2px var(--tinta);font-weight:600;transition:background .2s,color .2s}
+.giros a:hover{background:var(--tinta);color:var(--papel)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
 .pasos svg{width:min(100%,210px);margin-bottom:22px;overflow:visible}
@@ -208,6 +212,7 @@ footer nav a{padding:10px 0}
  .serv,.planes{grid-template-columns:minmax(0,1fr)}
  .planes{row-gap:28px}
  .obras{grid-auto-columns:64vw;gap:14px}
+ .giros p{flex-basis:100%}
  .flechas{display:none}
  .pasos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
  .fin{padding-bottom:76vw}
@@ -289,7 +294,9 @@ footer nav a{padding:10px 0}
 <li><a href="https://juanpablobar.github.io/optica-miralto/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/optica-miralto.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Miralto"></div><div class="dato"><h3>Miralto</h3><p class="giro">Óptica · Ciudad de México</p><p>Prueba visual en línea y probador de monturas.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
 <li><a href="https://juanpablobar.github.io/verbena-eventos/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/verbena-eventos.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Verbena"></div><div class="dato"><h3>Verbena</h3><p class="giro">Casa de recepciones · Querétaro</p><p>Espacios, servicios y cotización para bodas y eventos.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
 <li><a href="https://juanpablobar.github.io/doble-llave/" target="_blank" rel="noopener"><div class="ventana"><img src="img/proyectos/doble-llave.webp?v=2" width="960" height="600" loading="lazy" alt="Vista previa del sitio de Doble Llave"></div><div class="dato"><h3>Doble Llave</h3><p class="giro">Cuartos de escape · CDMX y Guadalajara</p><p>Un cuarto de práctica en 3D para jugar antes de reservar.</p><span class="ver">Ver sitio <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></span></div></a></li>
-</ul></div></section>
+</ul>
+<nav class="giros" aria-label="Sitios web por giro"><p>Sitios web para</p><a href="/sitios-web-para-florerias.html">florerías</a><a href="/sitios-web-para-dentistas.html">dentistas</a><a href="/sitios-web-para-restaurantes.html">restaurantes y pizzerías</a><a href="/sitios-web-para-salones-de-eventos.html">salones de eventos</a></nav>
+</div></section>
 
 <section id="proceso"><div class="w">
 <h2>Cómo trabajamos.</h2>
