@@ -28,9 +28,9 @@ Si tienes un negocio, pon en Google tu horario del 24, 25, 31 y 1: Editar perfil
 
 Campao. Saca tu negocio del cascarón.
 
-#Navidad #AhoritaVuelvo #NegociosLocales #HumorMexicano
+#Buñuelos #AhoritaVuelvo #NegociosLocales #HumorMexicano
 
-**Agregar en Facebook y LinkedIn:** Felices fiestas de parte del pollito: https://campao.com.mx/?utm_source=facebook (en LinkedIn cambia `facebook` por `linkedin`)
+**Agregar en Facebook y LinkedIn:** Mientras vuelve, date una vuelta: https://campao.com.mx/?utm_source=facebook (en LinkedIn cambia `facebook` por `linkedin`)
 
 ## Sábado 26 de diciembre: Reel: la pizzería que no existe (ya la viste)
 
